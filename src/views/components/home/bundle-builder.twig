@@ -1,0 +1,119 @@
+{#
+| Variable                     | Type                  | Description                                                                  |
+|------------------------------|-----------------------|------------------------------------------------------------------------------|
+| component                    | object                | Contains merchant settings for fields from twilight.json `component` section |
+| component.title              | ?string               | Section title                                                                |
+| component.description        | ?string               | Short description                                                            |
+| component.offers             | object[]              | List of bundle offers                                                        |
+| component.offers[].title     | string                | Offer title, e.g. "أي 3 عطور"                                                 |
+| component.offers[].count     | string|object[]       | Number of items in the bundle (2-6), dropdown value                           |
+| component.offers[].price_note| ?string               | Merchant-written price text, never computed by the theme                     |
+| component.offers[].image     | ?string               | Image url                                                                    |
+| component.offers[].url       | ?string               | Link of the offer card                                                       |
+| component.offers[].product_id| ?string               | Salla product id; if set, Salla's add-to-cart button is rendered             |
+| component.offers[].badge     | ?string               | Small optional badge                                                         |
+| component.list_title         | ?string               | Title above the products list                                                |
+| component.products           | Product[] *Collection | Products customers can choose from                                           |
+| position                     | int                   | Sorting number start from zero                                               |
+#}
+<section component-id="{{ componentId }}" data-testid="store-home-bundle-builder" class="mp-bundles s-block s-block--full-bg" data-mp-bundles>
+    <div class="mp-bundles__inner">
+        {% if component.title or component.description %}
+            <header class="mp-bundles__header">
+                {% if component.title %}
+                    <h2 class="mp-bundles__title" data-reveal="fade">{{ component.title }}</h2>
+                {% endif %}
+                {% if component.description %}
+                    <p class="mp-bundles__desc" data-reveal="fade">{{ component.description }}</p>
+                {% endif %}
+            </header>
+        {% endif %}
+
+        {% if component.offers|length %}
+            <div class="mp-bundles__grid mp-grid">
+                {% for index, offer in component.offers %}
+                    {# dropdown value may arrive as a plain value or as a list of selected options #}
+                    {% set raw_count = offer.count is iterable ? (offer.count|first).value|default(offer.count|first) : offer.count %}
+                    {% set count = (raw_count|default(3)) * 1 %}
+                    {% set count = count < 2 ? 2 : (count > 6 ? 6 : count) %}
+                    {% set has_url = offer.url and offer.url != '#' %}
+
+                    <article class="mp-bundle" data-mp-bundle data-count="{{ count }}">
+                        {% if offer.image %}
+                            <div class="mp-bundle__media">
+                                <img class="mp-bundle__img" src="{{ offer.image }}" alt="{{ offer.title|e('html_attr') }}" loading="lazy" decoding="async">
+                            </div>
+                        {% endif %}
+
+                        <div class="mp-bundle__body">
+                            <div class="mp-bundle__head">
+                                <p class="mp-bundle__count">
+                                    <span class="mp-bundle__count-num">{{ count }}</span>
+                                    <span class="mp-bundle__count-label">{{ trans('blocks.home.bundle_items') }}</span>
+                                </p>
+                                {% if offer.badge %}
+                                    <span class="mp-bundle__badge">{{ offer.badge }}</span>
+                                {% endif %}
+                            </div>
+
+                            <h3 class="mp-bundle__title">
+                                {% if has_url %}
+                                    <a class="mp-bundle__link" href="{{ offer.url }}">{{ offer.title }}</a>
+                                {% else %}
+                                    {{ offer.title }}
+                                {% endif %}
+                            </h3>
+
+                            {% if offer.price_note %}
+                                <p class="mp-bundle__price">{{ offer.price_note }}</p>
+                            {% endif %}
+
+                            <ul class="mp-bundle__slots" aria-hidden="true">
+                                {% for i in 1..count %}
+                                    <li class="mp-bundle__slot" data-mp-slot>
+                                        <svg class="mp-bundle__bottle" viewBox="0 0 24 40" focusable="false" aria-hidden="true">
+                                            <path class="mp-bundle__liquid" d="M5.5 22h13v11.5a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3z" fill="currentColor"/>
+                                            <path class="mp-bundle__outline" d="M9 3.5h6v4H9zM10 7.5v4M14 7.5v4M10 11.5h4c3.6 0 6 2.4 6 6v16a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-16c0-3.6 2.4-6 6-6z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+                                        </svg>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+
+                            {% if offer.product_id %}
+                                <div class="mp-bundle__actions">
+                                    <salla-add-product-button
+                                        data-testid="store-home-bundle-add-{{ index }}"
+                                        product-id="{{ offer.product_id|trim|e('html_attr') }}"
+                                        class="mp-bundle__add"
+                                        width="wide">
+                                        {{ trans('blocks.home.bundle_add') }}
+                                    </salla-add-product-button>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if component.products|length %}
+            <div class="mp-bundles__panel">
+                {% if component.list_title %}
+                    <div class="s-block__title">
+                        <div class="right-side">
+                            <h2>{{ component.list_title }}</h2>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <salla-products-list
+                    data-testid="store-home-bundle-products-list"
+                    source="selected"
+                    source-value="[{{ component.products|map((product) => product.id)|join(',') }}]"
+                    limit="{{ component.products|length }}"
+                    class="vertical-products">
+                </salla-products-list>
+            </div>
+        {% endif %}
+    </div>
+</section>

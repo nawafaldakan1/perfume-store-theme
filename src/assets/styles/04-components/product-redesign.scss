@@ -1,0 +1,99 @@
+// Single product page — "resin & glass" pass (presentational only).
+// Scoped to .container--product-details (only rendered on product.single).
+// Logical properties only. Salla component internals are not touched.
+
+@keyframes mp-price-sweep {
+  from { background-size: 0% 1px; opacity: 0.6; }
+  60%  { opacity: 1; }
+  to   { background-size: 100% 1px; opacity: 1; }
+}
+
+.container--product-details {
+  --_mp-card-radius: 14px;
+  --_mp-hairline: 1px solid var(--mp-glass, #C9D3D6);
+
+  // ---- Purchase-column cards: hairline + radius instead of shadow ----
+  .main-content > section.bg-white,
+  .product-form section.bg-white {
+    border: var(--_mp-hairline);
+    border-radius: var(--_mp-card-radius);
+    box-shadow: none;
+  }
+
+  // Raed stacks the price card on the quantity/add bar as one block:
+  // keep them joined, with a single hairline between them.
+  .product-form section.bg-white.rounded-b-none:not(.sticky-product-bar) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    border-block-end: 0;
+  }
+
+  .product-form section.bg-white.rounded-b-none + .sticky-product-bar {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-block-start: var(--_mp-hairline);
+    border-end-start-radius: var(--_mp-card-radius);
+    border-end-end-radius: var(--_mp-card-radius);
+  }
+
+  // ---- Title ----
+  h1[data-testid="store-product-title"] {
+    font-family: var(--mp-display, var(--font-main));
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--mp-ink, #221D26);
+  }
+
+  // ---- Price (regular price in ink; sale price keeps its sale color) ----
+  .starting-or-normal-price .total-price,
+  [data-testid="store-product-price"] .flex > p {
+    color: var(--mp-ink, #221D26);
+  }
+
+  // ---- Price-change feedback (class toggled by product-motion.js) ----
+  .total-price,
+  .before-price {
+    background-image: linear-gradient(var(--mp-resin, #B07A2E), var(--mp-resin, #B07A2E));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+  }
+
+  .mp-price-changed {
+    animation: mp-price-sweep 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) both; // power3.out
+  }
+
+  // product.js also adds Raed's .scale-pulse on price update: run both, don't cancel it.
+  .mp-price-changed.scale-pulse {
+    animation: mp-price-sweep 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) both, scalePulse 400ms ease-out;
+  }
+
+  // ---- Gallery image tilt (only while hovering) ----
+  .details-slider .mp-tilt-active {
+    transform-style: preserve-3d;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+}
+
+[dir="rtl"] .container--product-details {
+  .total-price,
+  .before-price {
+    background-position: 100% 100%; // sweep starts at the inline-start edge
+  }
+}
+
+// Mobile fixed add-to-cart bar: it is a full-width bottom bar, not a card.
+@media (max-width: 640px) {
+  .is-sticky-product-bar .container--product-details .product-form .sticky-product-bar {
+    border: 0;
+    border-radius: 0;
+    border-block-start: var(--_mp-hairline);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container--product-details .mp-price-changed {
+    animation: none;
+  }
+}

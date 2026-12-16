@@ -1,0 +1,61 @@
+// Motion layer: design tokens, layout primitives, Lenis + reveal states.
+// Logical properties only (RTL + LTR).
+
+// ---- Design tokens ("resin & glass") --------------------------------------
+:root {
+  --mp-ink: #221D26;
+  --mp-mist: #EEF0EC;
+  --mp-glass: #C9D3D6;
+  --mp-resin: #B07A2E;
+  --mp-musk: #B98F8A;
+  --mp-display: 'Reem Kufi', var(--font-main), sans-serif;
+}
+
+// ---- Layout primitives -----------------------------------------------------
+.mp-container {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 24px;
+
+  @media (max-width: 639.98px) {
+    padding-inline: 16px;
+  }
+}
+
+.mp-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+// ---- Lenis (replaces lenis/dist/lenis.css) ---------------------------------
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+// ---- Opt-in reveals (hidden state is added by JS only) ---------------------
+.mp-reveal-pending [data-reveal-line],
+.mp-reveal-pending[data-reveal="fade"] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-reveal-pending [data-reveal-line],
+  .mp-reveal-pending[data-reveal="fade"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

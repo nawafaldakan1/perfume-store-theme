@@ -1,0 +1,74 @@
+// Cart page — "resin & glass" pass (presentational only).
+// Scoped by the .mp-cart-page class added to the cart page container in cart.twig.
+// Logical properties only. Salla component internals are not touched; the checkout
+// button (salla-button inside the summary card) keeps the merchant's primary color.
+
+@keyframes mp-cart-price-sweep {
+  from { background-size: 0% 1px; opacity: 0.6; }
+  60%  { opacity: 1; }
+  to   { background-size: 100% 1px; opacity: 1; }
+}
+
+.container.mp-cart-page {
+  --_mp-card-radius: 14px;
+  --_mp-hairline: 1px solid var(--mp-glass, #C9D3D6);
+
+  // ---- Page title (visually hidden in Raed, kept consistent for when it shows) ----
+  > h1 {
+    font-family: var(--mp-display, var(--font-main));
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--mp-ink, #221D26);
+  }
+
+  // ---- Item cards ----
+  .main-content .cart-item {
+    border: var(--_mp-hairline);
+    border-radius: var(--_mp-card-radius);
+    box-shadow: none;
+  }
+
+  // ---- Sidebar boxes: free shipping, gifting, coupons ----
+  #free-shipping,
+  #cart-gifting,
+  .sticky > div.shadow-default {
+    border: var(--_mp-hairline);
+    border-radius: var(--_mp-card-radius);
+    box-shadow: none;
+  }
+
+  // ---- Summary box (desktop only; on mobile it is Salla's fixed bottom sheet) ----
+  @media (min-width: 1024px) {
+    salla-cart-summary-card.s-cart-summary-card {
+      border: var(--_mp-hairline);
+      border-radius: var(--_mp-card-radius);
+      box-shadow: none;
+    }
+  }
+
+  // ---- Grand total ----
+  .s-cart-summary-card-bar-total {
+    color: var(--mp-ink, #221D26);
+    font-weight: 600;
+  }
+
+  // ---- Price-change feedback (class toggled by cart/cart-motion.js) ----
+  .mp-price-changed {
+    background-image: linear-gradient(var(--mp-resin, #B07A2E), var(--mp-resin, #B07A2E));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    animation: mp-cart-price-sweep 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) both; // power3.out
+  }
+}
+
+[dir="rtl"] .container.mp-cart-page .mp-price-changed {
+  background-position: 100% 100%; // sweep starts at the inline-start edge
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container.mp-cart-page .mp-price-changed {
+    animation: none;
+    background-image: none;
+  }
+}

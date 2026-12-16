@@ -1,0 +1,32 @@
+{#
+| Variable                                   | Type    | Description                     |
+|--------------------------------------------|---------|---------------------------------|
+| component.title                            | ?string | Section title                   |
+| component.{summer,winter}_name / _desc     | ?string | Perfume name and one-line text  |
+| component.{summer,winter}_url              | ?string | Product link                    |
+| position                                   | int     | Sorting number start from zero  |
+#}
+{% set label = theme.settings.get('bottle_label', 'LOGO') %}
+<section component-id="{{ componentId }}" id="perfumes" data-testid="store-home-two-perfumes" class="mp-store mp-pair s-block">
+    <div class="container">
+        {% if component.title %}<h2 class="mp-store__title mp-store__head">{{ component.title }}</h2>{% endif %}
+        <div class="mp-pair__grid">
+            <a class="mp-pair__item mp-pair__item--summer" href="{{ component.summer_url|default('#') }}">
+                {% include 'pages.partials.bottle' with {colors: ['#F8EBB4', '#F5E09A', '#F1D37F'], label: label, layered: false} %}
+                <span class="mp-pair__text">
+                    <span class="mp-pair__name">{{ component.summer_name }}</span>
+                    {% if component.summer_desc %}<span class="mp-pair__desc">{{ component.summer_desc }}</span>{% endif %}
+                    <span class="mp-pair__go">{{ trans('blocks.home.pair_open') }}</span>
+                </span>
+            </a>
+            <a class="mp-pair__item mp-pair__item--winter" href="{{ component.winter_url|default('#') }}">
+                {% include 'pages.partials.bottle' with {colors: ['#B96F35', '#A55C28', '#8A451B'], label: label, layered: false} %}
+                <span class="mp-pair__text">
+                    <span class="mp-pair__name">{{ component.winter_name }}</span>
+                    {% if component.winter_desc %}<span class="mp-pair__desc">{{ component.winter_desc }}</span>{% endif %}
+                    <span class="mp-pair__go">{{ trans('blocks.home.pair_open') }}</span>
+                </span>
+            </a>
+        </div>
+    </div>
+</section>

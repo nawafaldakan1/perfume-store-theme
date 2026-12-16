@@ -1,0 +1,91 @@
+// Header redesign: pinned-sticky glass + cart bump.
+// Non-pinned header keeps the merchant's look. Logical properties only.
+// The glass sits on ::before so backdrop-filter does not become the
+// containing block for fixed-position descendants (menus, sheets).
+
+#mainnav.fixed-pinned {
+  .inner {
+    background-color: transparent;
+    box-shadow: none;
+    border-block-end: 1px solid var(--mp-glass, #C9D3D6);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--mp-mist, #EEF0EC);
+    }
+  }
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #mainnav.fixed-pinned .inner::before {
+    background-color: rgba(238, 240, 236, 0.82); // --mp-mist @ 0.82
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+  }
+}
+
+// Merchant chose a custom main-nav colour: keep it when pinned.
+.has-bg #mainnav.fixed-pinned .inner {
+  background-color: var(--mainnav-bg);
+
+  &::before {
+    display: none;
+  }
+}
+
+// ---- Cart feedback ----------------------------------------------------------
+@keyframes mp-cart-bump {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes mp-cart-dot {
+  0%   { opacity: 0; transform: scale(0.4); }
+  30%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+salla-cart-summary.mp-cart-bump {
+  position: relative;
+
+  i[slot='icon'] {
+    animation: mp-cart-bump 0.6s cubic-bezier(0.215, 0.61, 0.355, 1); // power3.out-ish
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 2px;
+    inset-inline-start: 2px;
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background-color: var(--mp-resin, #B07A2E);
+    pointer-events: none;
+    animation: mp-cart-dot 0.6s ease-out forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  salla-cart-summary.mp-cart-bump {
+    i[slot='icon'],
+    &::after {
+      animation: none;
+    }
+
+    &::after {
+      opacity: 0;
+    }
+  }
+}
+
+// postcss-preset-env compiles inset-inline-start to `left`; mirror it for RTL.
+[dir="rtl"] salla-cart-summary.mp-cart-bump::after {
+  left: auto;
+  right: 2px;
+}

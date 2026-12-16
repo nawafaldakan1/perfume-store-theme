@@ -1,0 +1,22 @@
+{#
+  The perfume's notes laid over the bottle: top, heart and base layers.
+  Values come from the product's custom fields: النفحات العليا / Top notes, نفحات القلب / Heart notes,
+  النفحات الأساسية / Base notes, separated by commas. Hidden when none is written. Logic: js/product/scent-profile.js
+#}
+<section class="mp-notes" data-mp-notes aria-labelledby="mp-notes-title" hidden>
+    <h2 id="mp-notes-title" class="mp-profile__title">{{ trans('blocks.product.notes_title') }}</h2>
+    <div class="mp-notes__grid">
+        {% include 'pages.partials.bottle' with {colors: ['#F3DDA0', '#E0A86A', '#8A4B22'], label: theme.settings.get('bottle_label', 'LOGO'), layered: true} %}
+        <ol class="mp-notes__list">
+            {% for key in ['top', 'heart', 'base'] %}
+                <li data-note="{{ key }}" hidden>
+                    <button type="button" class="mp-notes__row" aria-pressed="false">
+                        <span class="mp-notes__layer">{{ trans('blocks.home.hero_' ~ key ~ '_note') }}</span>
+                        <span class="mp-notes__names" data-names></span>
+                        <span class="mp-notes__when">{{ trans('blocks.product.notes_' ~ key ~ '_when') }}</span>
+                    </button>
+                </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>

@@ -1,0 +1,9 @@
+{# Night mode, before first paint: the visitor's saved choice is applied here so the page never flashes white. #}
+<link id="mp-night-css" rel="stylesheet" href="{{ 'night.css' | asset }}" media="not all">
+<script data-cfasync="false">
+    (function (d) {
+        try { if (localStorage.getItem('mp-night') !== '1') return; } catch (e) { return; }
+        d.documentElement.classList.add('mp-night');
+        d.getElementById('mp-night-css').media = 'all';
+    })(document);
+</script>

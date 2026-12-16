@@ -1,0 +1,44 @@
+{#
+| Variable                    | Type      | Description                                             |
+|-----------------------------|-----------|---------------------------------------------------------|
+| component.title             | ?string   | Section title                                           |
+| component.description       | ?string   | Short description                                       |
+| component.categories[]      | object[]  | One price group per category: id, name, url             |
+| component.products[]        | object[]  | Hand-picked products, shown as a first group            |
+| component.products_title    | ?string   | Title of the hand-picked group                          |
+| position                    | int       | Sorting number start from zero                          |
+
+Names, prices, discounts and stock are loaded from Salla by js/home/price-list.js: nothing is typed by hand.
+#}
+<section component-id="{{ componentId }}" id="prices" data-testid="store-home-price-list" class="mp-store mp-prices s-block" data-mp-prices
+         data-l-from="{{ trans('blocks.home.prices_from') }}" data-l-add="{{ trans('blocks.home.prices_add') }}"
+         data-l-choose="{{ trans('blocks.home.prices_choose') }}" data-l-out="{{ trans('blocks.home.prices_out') }}"
+         data-l-empty="{{ trans('blocks.home.prices_empty') }}" data-l-error="{{ trans('blocks.home.prices_error') }}"
+         data-l-retry="{{ trans('blocks.home.prices_retry') }}" data-l-was="{{ trans('blocks.home.prices_was') }}">
+    <div class="container">
+        {% if component.title or component.description %}
+            <header class="mp-store__head">
+                {% if component.title %}<h2 class="mp-store__title">{{ component.title }}</h2>{% endif %}
+                {% if component.description %}<p class="mp-store__desc">{{ component.description }}</p>{% endif %}
+            </header>
+        {% endif %}
+
+        <div class="mp-prices__groups">
+            {% if component.products|length %}
+                <div class="mp-prices__group" data-mp-price-group data-source="selected" data-ids="{{ component.products|map((product) => product.id)|join(',') }}">
+                    {% if component.products_title %}<h3 class="mp-prices__name">{{ component.products_title }}</h3>{% endif %}
+                    <ul class="mp-prices__list" aria-busy="true"></ul>
+                </div>
+            {% endif %}
+            {% for category in component.categories %}
+                <div class="mp-prices__group" data-mp-price-group data-source="categories" data-ids="{{ category.id }}">
+                    <h3 class="mp-prices__name">{{ category.name }}</h3>
+                    <ul class="mp-prices__list" aria-busy="true"></ul>
+                    {% if category.url %}
+                        <a class="mp-prices__all" href="{{ category.url }}" data-mp-price-all hidden>{{ trans('blocks.home.prices_all') }}<span class="mp-sr"> {{ category.name }}</span></a>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

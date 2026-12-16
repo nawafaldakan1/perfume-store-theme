@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Local preview only: pinned header glass + cart bump class, using Raed's header markup classes. -->
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Header preview</title>
+<link rel="stylesheet" href="/public/app.css">
+<link rel="stylesheet" href="https://cdn.salla.network/fonts/sallaicons.css">
+<style>body{font-family:sans-serif} .pv-band{height:260px;display:grid;place-items:center;font-size:28px}
+.pv-a{background:linear-gradient(90deg,#b07a2e,#221d26);color:#fff}.pv-b{background:#eef0ec}</style></head>
+<body id="app" class="theme-raed footer-is-dark">
+<header class="store-header">
+  <div id="mainnav" class="main-nav-container shadow-default bg-white flex items-center fixed-pinned">
+    <div class="inner bg-inherit w-full"><div class="container"><div class="flex items-stretch justify-between relative">
+      <div class="flex items-center"><a class="navbar-brand" href="#"><strong style="font-size:20px">LOGO</strong></a></div>
+      <div class="flex items-center justify-end my-2.5">
+        <salla-cart-summary id="pv-cart" style="display:inline-flex;position:relative;padding:8px"><i slot="icon" class="header-btn__icon icon sicon-shopping-bag" style="font-size:24px"></i></salla-cart-summary>
+      </div></div></div></div>
+  </div>
+</header>
+<main><div class="pv-band pv-a">عطور</div><div class="pv-band pv-b">باقات</div><div class="pv-band pv-a">مجموعات</div></main>
+</body></html>

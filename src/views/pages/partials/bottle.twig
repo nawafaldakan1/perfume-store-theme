@@ -1,0 +1,18 @@
+{#
+  Drawn bottle, used where the 3D one would be too heavy.
+  colors: [top, heart, base] juice layers · label: text on the glass · layered: true shows three separate layers
+#}
+<svg class="mp-bottle" viewBox="0 0 150 270" aria-hidden="true" focusable="false">
+    <rect class="mp-bottle__cap" x="42" y="2" width="66" height="56" rx="3" fill="#2B2826"/>
+    <rect x="42" y="50" width="66" height="2" fill="#C5A059"/>
+    <rect x="54" y="60" width="42" height="11" fill="#C5A059"/>
+    <rect x="48" y="71" width="54" height="7" rx="2" fill="#C5A059"/>
+    <rect x="1" y="79" width="148" height="188" rx="13" fill="#FFFDF9" stroke="#CFC5B2" stroke-width="1.500"/>
+    <g class="mp-bottle__juice">
+        <path data-layer="top" d="M19 98h112a8 8 0 0 1 8 8v40H11v-40a8 8 0 0 1 8-8z" fill="{{ colors[0] }}"/>
+        <path data-layer="heart" d="M11 {{ layered ? 149 : 146 }}h128v{{ layered ? 46 : 49 }}H11z" fill="{{ colors[1] }}"/>
+        <path data-layer="base" d="M11 {{ layered ? 198 : 195 }}h128v{{ layered ? 41 : 44 }}a8 8 0 0 1-8 8H19a8 8 0 0 1-8-8z" fill="{{ colors[2] }}"/>
+    </g>
+    <path d="M75 79v60" stroke="#C5A059" stroke-width="1.500"/>
+    {% if label %}<text class="mp-bottle__label" x="75" y="179" text-anchor="middle" fill="#2B2826">{{ label }}</text>{% endif %}
+</svg>

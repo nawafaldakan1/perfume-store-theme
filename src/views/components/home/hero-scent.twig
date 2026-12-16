@@ -1,0 +1,74 @@
+{#
+| Variable                      | Type    | Description                                                        |
+|-------------------------------|---------|--------------------------------------------------------------------|
+| component.title_start         | string  | Headline part on the start side of the bottle                      |
+| component.title_end           | ?string | Headline part on the end side of the bottle                        |
+| component.subtitle            | ?string | One sentence above the button                                      |
+| component.cta_text / cta_url  | ?string | Button, stays on screen for the whole section                      |
+| component.{top,heart,base}_name / _desc | ?string | Fragrance notes                                        |
+| position                      | int     | Sorting number start from zero                                     |
+#}
+{% set heading_tag = position == 0 ? 'h1' : 'h2' %}
+{% set notes = [
+    { index: 0, label: trans('blocks.home.hero_top_note'),   name: component.top_name,   desc: component.top_desc },
+    { index: 1, label: trans('blocks.home.hero_heart_note'), name: component.heart_name, desc: component.heart_desc },
+    { index: 2, label: trans('blocks.home.hero_base_note'),  name: component.base_name,  desc: component.base_desc }
+] %}
+<section
+    component-id="{{ componentId }}"
+    id="mp-scent-{{ position }}"
+    class="mp-scent"
+    data-testid="store-home-hero-scent"
+    data-mp-scent
+    data-brand="{{ theme.settings.get('bottle_label', 'LOGO')|e('html_attr') }}"
+    aria-labelledby="mp-scent-title-{{ position }}">
+    {# Reserve the scroll length before first paint so nothing shifts when the 3D starts. #}
+    <script>
+        (function (s) {
+            if (!window.WebGL2RenderingContext || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            s.style.setProperty('--mp-scent-offset', Math.min(180, Math.max(0, s.getBoundingClientRect().top + scrollY)) + 'px');
+            s.classList.add('is-live');
+        })(document.currentScript.parentNode);
+    </script>
+    <div class="mp-scent__stage">
+        <canvas class="mp-scent__canvas" aria-hidden="true"></canvas>
+
+        <svg class="mp-scent__poster" viewBox="0 0 150 270" aria-hidden="true" focusable="false">
+            <rect x="42" y="2" width="66" height="56" rx="3" fill="#2B2826"/>
+            <rect x="42" y="50" width="66" height="2" fill="#C5A059"/>
+            <rect x="54" y="60" width="42" height="11" fill="#C5A059"/>
+            <rect x="48" y="71" width="54" height="7" rx="2" fill="#C5A059"/>
+            <rect x="1" y="79" width="148" height="188" rx="13" fill="#FFFDF9" stroke="#CFC5B2" stroke-width="1.5"/>
+            <rect x="11" y="112" width="128" height="134" rx="8" fill="#E2BF74"/>
+            <path d="M75 79v60" stroke="#C5A059" stroke-width="1.5"/>
+            <text class="mp-bottle__label" x="75" y="186" text-anchor="middle" fill="#2B2826">{{ theme.settings.get('bottle_label', 'LOGO') }}</text>
+        </svg>
+
+        <{{ heading_tag }} id="mp-scent-title-{{ position }}" class="mp-scent__title">
+            <span>{{ component.title_start }}</span>
+            {% if component.title_end %}<span>{{ component.title_end }}</span>{% endif %}
+        </{{ heading_tag }}>
+
+        <ol class="mp-scent__notes" aria-label="{{ trans('blocks.home.hero_notes') }}">
+            {% for note in notes %}
+                {% if note.name %}
+                    <li class="mp-scent__note" data-note-index="{{ note.index }}">
+                        <span class="mp-scent__line" aria-hidden="true"><i class="mp-scent__hair"></i><i class="mp-scent__dot" data-side="{{ note.index == 1 ? 'left' : 'right' }}"></i></span>
+                        <div class="mp-scent__text">
+                            <p class="mp-scent__label">{{ note.label }}</p>
+                            <p class="mp-scent__name">{{ note.name }}</p>
+                            {% if note.desc %}<p class="mp-scent__desc">{{ note.desc }}</p>{% endif %}
+                        </div>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ol>
+
+        <div class="mp-scent__foot">
+            {% if component.subtitle %}<p class="mp-scent__subtitle">{{ component.subtitle }}</p>{% endif %}
+            {% if component.cta_text and component.cta_url %}
+                <a class="mp-scent__cta" href="{{ component.cta_url }}">{{ component.cta_text }}</a>
+            {% endif %}
+        </div>
+    </div>
+</section>

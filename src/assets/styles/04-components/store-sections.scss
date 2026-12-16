@@ -1,0 +1,196 @@
+// Price list and the floating WhatsApp button (scent identity).
+// One-sided logical properties need a [dir="rtl"] mirror: see docs/redesign-spec.md.
+
+.mp-store {
+  color: var(--mp-ink);
+
+  p, h2, h3, ul, dl, dd { margin: 0; }
+
+  &__head { margin-bottom: 40px; }
+
+  &__title {
+    font-family: var(--mp-display);
+    font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  &__desc {
+    max-width: 52ch;
+    padding-top: 8px;
+    line-height: 1.8;
+    color: var(--mp-soft);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--mp-resin);
+    outline-offset: 3px;
+  }
+}
+
+.mp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mp-prices {
+  &__groups {
+    display: grid;
+    gap: 48px 72px;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+
+      .mp-prices__group:only-child { grid-column: 1 / -1; }
+    }
+  }
+
+  &__name {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--mp-resin);
+    font-family: var(--mp-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  &__list {
+    padding: 0;
+    list-style: none;
+
+    // Hold room while prices load so the page does not jump.
+    &[aria-busy='true'] { min-height: 320px; }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: auto minmax(16px, 1fr) auto 124px;
+    align-items: center;
+    gap: 4px 14px;
+    min-height: 64px;
+    padding-block: 8px;
+  }
+
+  &__product {
+    font-weight: 500;
+    line-height: 1.5;
+
+    &:hover { text-decoration: underline; text-decoration-color: var(--mp-resin); text-underline-offset: 5px; }
+
+    small {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--mp-soft);
+    }
+  }
+
+  // The dotted line of a printed menu ties each name to its price.
+  &__leader {
+    height: 1px;
+    background-image: radial-gradient(circle, var(--mp-soft) 0.6px, transparent 1px);
+    background-size: 7px 2px;
+    opacity: 0.6;
+  }
+
+  &__price {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+
+    b { font-weight: 600; }
+    small, del { font-size: 0.875rem; color: var(--mp-soft); }
+  }
+
+  &__add,
+  &__choose,
+  &__out {
+    display: block;
+    width: 100%;
+    font-size: 0.9375rem;
+    text-align: center;
+  }
+
+  &__choose,
+  &__add .s-button-element {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 10px;
+    border: 1px solid var(--mp-glass);
+    border-radius: 2px;
+    background-color: transparent;
+    color: var(--mp-ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: border-color 0.2s;
+
+    &:hover { border-color: var(--mp-ink); background-color: transparent; color: var(--mp-ink); }
+  }
+
+  &__out { color: var(--mp-soft); }
+
+  &__message {
+    padding-block: 20px;
+    color: var(--mp-soft);
+
+    .mp-prices__choose { display: inline-block; width: auto; padding-inline: 18px; }
+  }
+
+  &__all {
+    display: inline-block;
+    padding-block: 12px;
+    text-decoration: underline;
+    text-decoration-color: var(--mp-resin);
+    text-underline-offset: 6px;
+
+    &[hidden] { display: none; }
+  }
+
+  @media (max-width: 639px) {
+    &__row {
+      grid-template-columns: minmax(0, 1fr) 116px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--mp-glass);
+    }
+
+    &__leader { display: none; }
+    &__product { grid-area: 1 / 1; }
+    &__price { grid-area: 2 / 1; white-space: normal; }
+    &__add, &__choose, &__out { grid-area: 1 / 2 / span 2; }
+    &__message .mp-prices__choose { grid-area: auto; }
+  }
+}
+
+.mp-wa {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  right: 20px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #2B2826;
+  color: #F9F6F0;
+  box-shadow: 0 0 0 1px #C5A059, 0 8px 22px rgba(43, 40, 38, 0.22);
+
+  &:hover { color: #E9D6AE; }
+  &:focus-visible { outline: 2px solid #C5A059; outline-offset: 4px; }
+
+  [dir='rtl'] & { right: auto; left: 20px; }
+
+  // Stay clear of the sticky add-to-cart bar on phones.
+  @media (max-width: 767px) {
+    .is-sticky-product-bar.product-single & { bottom: 150px; }
+  }
+}
+
+body.modal-is-open .mp-wa { display: none; }

@@ -1,0 +1,384 @@
+// Scent hero. Two layouts:
+//   default / .is-fallback : one static screen, everything readable, no scrolling effect
+//   .is-live               : tall section, sticky stage, 3D bottle and floating callouts
+// Callout sides are physical on purpose (they point at the bottle, not at the text
+// direction), and one-sided logical properties are avoided: the build flattens them to LTR.
+
+.mp-scent {
+  --alabaster: #F9F6F0;
+  --charcoal: #2B2826;
+  --charcoal-hover: #433D39;
+  --charcoal-soft: #5F5953;
+  --gold: #C5A059;
+  --serif: 'Playfair Display', 'Amiri', Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  background-color: var(--alabaster);
+  color: var(--charcoal);
+  font-family: var(--serif);
+
+  :where(p, h1, h2) {
+    margin: 0;
+  }
+
+  &__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 56px 24px;
+  }
+
+  &__canvas {
+    display: none;
+  }
+
+  &__poster {
+    order: 1;
+    height: 300px;
+    width: auto;
+  }
+
+  &__title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 5.4vw, 5.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  // Letter-spacing breaks Arabic joins; Amiri also needs more leading.
+  [dir='rtl'] &__title {
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+
+  &__notes {
+    order: 2;
+    display: grid;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, minmax(0, 16rem));
+      gap: 40px;
+    }
+  }
+
+  &__line {
+    display: none;
+  }
+
+  &__label {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--charcoal-soft);
+  }
+
+  &__name {
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    line-height: 1.2;
+  }
+
+  [dir='rtl'] &__name { line-height: 1.5; }
+
+  &__desc {
+    margin-top: 8px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--charcoal-soft);
+  }
+
+  &__foot {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  &__subtitle {
+    max-width: 34rem;
+    text-wrap: balance;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--charcoal-soft);
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 36px;
+    border-radius: 2px;
+    background-color: var(--charcoal);
+    box-shadow: inset 0 0 0 1px var(--charcoal), inset 0 0 0 2px var(--gold);
+    color: var(--alabaster);
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    transition: background-color 0.25s;
+
+    &:hover {
+      background-color: var(--charcoal-hover);
+      color: var(--alabaster);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--charcoal);
+      outline-offset: 4px;
+    }
+  }
+}
+
+// ---- Live: sticky stage ------------------------------------------------------
+.mp-scent.is-live {
+  --stage-h: calc(100vh - var(--mp-scent-offset, 0px));
+  height: 380vh;
+
+  @supports (height: 100svh) {
+    --stage-h: calc(100svh - var(--mp-scent-offset, 0px));
+  }
+
+  .mp-scent__stage {
+    position: sticky;
+    top: var(--mp-scent-offset, 0px);
+    display: block;
+    height: var(--stage-h);
+    min-height: 480px;
+    max-width: none;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .mp-scent__canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100%;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s;
+  }
+
+  .mp-scent__poster {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    height: 62%;
+    transform: translateX(-50%);
+    transition: opacity 0.6s;
+  }
+
+  &.is-3d-ready {
+    .mp-scent__canvas { opacity: 1; }
+    .mp-scent__poster { opacity: 0; }
+  }
+
+  // The headline is split by the bottle and leaves when the first note arrives.
+  .mp-scent__title {
+    position: absolute;
+    top: 43%;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: calc(var(--bottle-half, 14vh) * 2 + 7vw);
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: 32px;
+    transform: translateY(-50%);
+    transition: opacity 0.45s, visibility 0.45s;
+    pointer-events: none;
+  }
+
+  &.has-note .mp-scent__title {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .mp-scent__notes {
+    display: block;
+    pointer-events: none;
+  }
+
+  .mp-scent__note {
+    --drift: 14px;
+    position: absolute;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    direction: ltr; // line first, then text, whatever the page language
+    top: var(--note-y-0, 30%);
+    left: calc(50% + var(--bottle-half, 14vh) - 10px);
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(var(--drift), 0, 0);
+    transition: opacity 0.5s, transform 0.9s var(--ease), visibility 0.5s;
+
+    &[data-note-index='1'] {
+      --drift: -14px;
+      top: var(--note-y-1, 46%);
+      left: auto;
+      right: calc(50% + var(--bottle-half, 14vh) - 10px);
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    &[data-note-index='2'] {
+      top: var(--note-y-2, 62%);
+    }
+
+    &.is-active,
+    &.is-seen {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+  }
+
+  // Gold leader: a dot on the glass and a hairline that draws outwards.
+  .mp-scent__line {
+    position: relative;
+    display: block;
+    flex: none;
+    width: clamp(48px, 7vw, 112px);
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.8s var(--ease);
+
+  }
+
+  .mp-scent__hair,
+  .mp-scent__dot {
+    position: absolute;
+    left: 0;
+    background-color: var(--gold);
+  }
+
+  .mp-scent__hair {
+    top: 0;
+    width: 100%;
+    height: 1px;
+    transform-origin: 100% 50%;
+  }
+
+  .mp-scent__dot {
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  [data-note-index='1'] .mp-scent__line {
+    transform-origin: 100% 50%;
+
+    .mp-scent__hair { transform-origin: 0 50%; }
+
+    .mp-scent__dot {
+      left: auto;
+      right: 0;
+    }
+  }
+
+  .is-active .mp-scent__line,
+  .is-seen .mp-scent__line {
+    transform: none;
+  }
+
+  .mp-scent__text {
+    width: min(17rem, 24vw);
+    margin-top: -0.75rem; // centres the label on the line
+  }
+
+  .mp-scent__desc {
+    transition: opacity 0.4s;
+  }
+
+  .is-seen .mp-scent__desc {
+    opacity: 0;
+  }
+
+  // Gentle float, compositor only, and only for the note being read.
+  .is-active .mp-scent__text {
+    animation: mp-scent-float 5s ease-in-out infinite;
+  }
+
+  // Introduces the headline, so it leaves with it.
+  .mp-scent__subtitle { transition: opacity 0.4s; }
+
+  &.has-note .mp-scent__subtitle { opacity: 0; }
+
+  .mp-scent__foot {
+    position: absolute;
+    bottom: 28px;
+    left: 0;
+    right: 0;
+    padding-inline: 24px;
+  }
+
+  @media (max-width: 767px) {
+    .mp-scent__title {
+      top: 24px;
+      display: block;
+      padding-inline: 24px;
+      transform: none;
+    }
+
+    .mp-scent__poster {
+      top: 22%;
+      height: 46%;
+    }
+
+    // One slot between the bottle and the button; notes take turns in it.
+    .mp-scent__note,
+    .mp-scent__note[data-note-index] {
+      --drift: 0px;
+      top: auto;
+      bottom: 104px;
+      left: 24px;
+      right: 24px;
+      justify-content: center;
+      text-align: center;
+      transform: translate3d(0, 10px, 0);
+
+      &.is-active { transform: none; }
+
+      &.is-seen {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    .mp-scent__line { display: none; }
+
+    .mp-scent__text {
+      width: auto;
+      max-width: 20rem;
+      margin-top: 0;
+    }
+
+  }
+}
+
+[dir='rtl'] .mp-scent.is-live .mp-scent__text {
+  direction: rtl;
+}
+
+@keyframes mp-scent-float {
+  50% { transform: translate3d(0, -5px, 0); }
+}

@@ -1,0 +1,70 @@
+{#
+  Side menu (three lines). Sections come from the store menu in Salla's dashboard, contact details and
+  social accounts from the store settings, questions from the theme setting `menu_faq`:
+  one block per question, first line the question, blank line between blocks. Logic: js/layout/side-menu.js
+#}
+{% set contacts = store.contacts %}
+{% set faq = theme.settings.get('menu_faq') %}
+{% set hours = theme.settings.get('contact_hours') %}
+{% set address = theme.settings.get('contact_address') %}
+{% set map_url = theme.settings.get('contact_map') %}
+<dialog id="mp-menu" class="mp-store mp-menu" data-mp-menu data-testid="store-side-menu" aria-label="{{ trans('blocks.header.menu') }}">
+    <div class="mp-menu__panel">
+        <div class="mp-menu__head">
+            <button type="button" class="mp-menu__close" data-mp-menu-close aria-label="{{ trans('blocks.header.menu_close') }}">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17"/></svg>
+            </button>
+        </div>
+        <nav class="mp-menu__nav" aria-label="{{ trans('blocks.header.menu') }}">
+            <a class="mp-menu__link" href="{{ link('/') }}">{{ trans('blocks.header.menu_home') }}</a>
+            <div data-mp-menu-items></div>
+            {% if theme.settings.get('menu_prices', true) %}
+                <a class="mp-menu__link" href="{{ link('/') }}#prices">{{ trans('blocks.header.menu_prices') }}</a>
+            {% endif %}
+
+            {% if faq %}
+                <details class="mp-menu__group" name="mp-menu">
+                    <summary class="mp-menu__link">{{ trans('blocks.header.menu_faq') }}<i class="mp-menu__sign" aria-hidden="true"></i></summary>
+                    <div class="mp-menu__body">
+                        {% for block in faq|replace({"\r": ''})|split("\n\n") %}
+                            {% set lines = block|trim|split("\n") %}
+                            {% if lines|length > 1 %}
+                                <details class="mp-menu__qa">
+                                    <summary>{{ lines|first }}</summary>
+                                    <p>{{ lines|slice(1)|join(' ') }}</p>
+                                </details>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </details>
+            {% endif %}
+
+            <details class="mp-menu__group" name="mp-menu">
+                <summary class="mp-menu__link">{{ trans('blocks.header.menu_contact') }}<i class="mp-menu__sign" aria-hidden="true"></i></summary>
+                <div class="mp-menu__body">
+                    <ul class="mp-menu__social">
+                        {% include 'pages.partials.social-links' %}
+                    </ul>
+                    <dl class="mp-menu__contact">
+                        {% if contacts.whatsapp %}
+                            <div><dt>{{ trans('blocks.home.contact_whatsapp') }}</dt><dd><a href="https://wa.me/{{ contacts.whatsapp|replace({'+': '', ' ': '', '-': ''}) }}" target="_blank" rel="noopener"><bdi dir="ltr">{{ contacts.whatsapp }}</bdi></a></dd></div>
+                        {% endif %}
+                        {% if contacts.mobile and contacts.mobile != contacts.whatsapp %}
+                            <div><dt>{{ trans('blocks.home.contact_mobile') }}</dt><dd><a href="tel:{{ contacts.mobile|replace({' ': ''}) }}"><bdi dir="ltr">{{ contacts.mobile }}</bdi></a></dd></div>
+                        {% endif %}
+                        {% if contacts.phone and contacts.phone != contacts.mobile %}
+                            <div><dt>{{ trans('blocks.home.contact_phone') }}</dt><dd><a href="tel:{{ contacts.phone|replace({' ': ''}) }}"><bdi dir="ltr">{{ contacts.phone }}</bdi></a></dd></div>
+                        {% endif %}
+                        {% if contacts.email %}
+                            <div><dt>{{ trans('blocks.home.contact_email') }}</dt><dd><a href="mailto:{{ contacts.email }}"><bdi dir="ltr">{{ contacts.email }}</bdi></a></dd></div>
+                        {% endif %}
+                        {% if hours %}<div><dt>{{ trans('blocks.home.contact_hours') }}</dt><dd class="mp-menu__text">{{ hours }}</dd></div>{% endif %}
+                        {% if address %}
+                            <div><dt>{{ trans('blocks.home.contact_address') }}</dt><dd class="mp-menu__text">{{ address }}{% if map_url %}<a class="mp-menu__map" href="{{ map_url }}" target="_blank" rel="noopener">{{ trans('blocks.home.contact_map') }}</a>{% endif %}</dd></div>
+                        {% endif %}
+                    </dl>
+                </div>
+            </details>
+        </nav>
+    </div>
+</dialog>

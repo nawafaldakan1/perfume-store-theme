@@ -1,0 +1,65 @@
+// Footer redesign: modest token pass on the existing
+// structure. Logical properties only.
+
+.store-footer {
+  h3 {
+    font-family: var(--mp-display, var(--font-main));
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+
+  &__inner {
+    border-block-end: 1px solid var(--mp-glass, #C9D3D6);
+  }
+
+  .contact-social {
+    border-block-start: 1px solid var(--mp-glass, #C9D3D6);
+  }
+
+  .footer-is-dark & {
+    background-color: var(--mp-ink, #221D26);
+    color: var(--mp-mist, #EEF0EC);
+
+    .store-footer__inner {
+      background-color: var(--mp-ink, #221D26);
+      border-block-end-color: rgba(201, 211, 214, 0.18); // --mp-glass, softened on ink
+    }
+
+    .contact-social {
+      border-block-start-color: rgba(201, 211, 214, 0.18);
+    }
+
+    .social-link {
+      border-color: rgba(201, 211, 214, 0.35);
+    }
+
+    .copyright-text p {
+      color: var(--mp-mist, #EEF0EC);
+      opacity: 0.75;
+    }
+  }
+
+  .footer-is-light & {
+    background-color: var(--mp-mist, #EEF0EC);
+    color: var(--mp-ink, #221D26);
+
+    .store-footer__inner {
+      background-color: var(--mp-mist, #EEF0EC);
+      border-block-end-color: var(--mp-glass, #C9D3D6);
+    }
+
+    .contact-social {
+      border-block-start-color: var(--mp-glass, #C9D3D6);
+    }
+
+    .social-link {
+      border-color: var(--mp-glass, #C9D3D6);
+    }
+
+    .copyright-text p {
+      color: var(--mp-ink, #221D26);
+      opacity: 0.75;
+    }
+  }
+}

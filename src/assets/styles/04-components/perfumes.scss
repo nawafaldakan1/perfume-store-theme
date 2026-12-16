@@ -1,0 +1,177 @@
+// Summer and winter perfumes on the home page, and the notes bottle on the product page.
+
+.mp-bottle {
+  display: block;
+  width: auto;
+}
+
+.mp-bottle__label {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  letter-spacing: 0.06em;
+}
+
+.mp-pair {
+  &__grid {
+    display: grid;
+    gap: 16px;
+
+    @media (min-width: 768px) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  }
+
+  &__item {
+    display: grid;
+    justify-items: center;
+    gap: 32px;
+    padding: 56px 24px 44px;
+    border-radius: 4px;
+    text-align: center;
+
+    .mp-bottle { height: clamp(240px, 30vw, 340px); transition: transform 0.6s var(--mp-ease); }
+
+    @media (hover: hover) {
+      &:hover .mp-bottle { transform: translateY(-8px); }
+      &:hover .mp-pair__go { text-decoration-thickness: 2px; }
+    }
+
+    // Each panel is the season itself, so both keep their colours in night mode.
+    &--summer {
+      background-color: #F6EDCF;
+      color: #2B2826;
+      .mp-pair__desc { color: #5F5953; }
+    }
+
+    &--winter {
+      background-color: #33241B;
+      color: #F6EFE4;
+      .mp-pair__desc { color: #CDBFAE; }
+      .mp-bottle__cap { fill: #6A5A4E; }
+      .mp-bottle__label { fill: #F6E3BE; }
+    }
+  }
+
+  &__text { display: grid; gap: 6px; }
+
+  &__name {
+    font-family: var(--mp-display);
+    font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+    line-height: 1.4;
+  }
+
+  &__desc { line-height: 1.7; }
+
+  &__go {
+    margin-top: 12px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: #C5A059;
+    text-underline-offset: 7px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mp-bottle { transition: none !important; transform: none !important; }
+  }
+}
+
+html.mp-night .mp-pair__item--summer .mp-bottle__cap { fill: #2B2826; }
+
+.mp-notes {
+  padding-top: 24px;
+  border-top: 1px solid var(--mp-glass);
+  color: var(--mp-ink);
+
+  &[hidden],
+  [hidden] { display: none; }
+
+  // The list shares the bottle's height: each row stands level with its layer.
+  &__grid {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    padding-bottom: 28px;
+  }
+
+  .mp-bottle { width: 150px; height: 270px; }
+
+  &__list {
+    display: grid;
+    grid-template-rows: 48px 49px 50px;
+    margin: 98px 0 0;
+    padding: 0;
+    list-style: none;
+
+    [data-note='top'] { grid-row: 1; }
+    [data-note='heart'] { grid-row: 2; }
+    [data-note='base'] { grid-row: 3; }
+  }
+
+  &__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+    width: 100%;
+    height: 100%;
+    padding-left: 44px;
+    text-align: left;
+    line-height: 1.35;
+    transition: opacity 0.25s;
+
+    // Leader line from the layer to its note.
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: -8px;
+      width: 42px;
+      height: 1px;
+      background-color: var(--mp-resin);
+    }
+
+    &:focus-visible { outline: 2px solid var(--mp-ink); outline-offset: -2px; }
+  }
+
+  &__layer { grid-column: 1 / -1; align-self: end; font-size: 0.8125rem; color: var(--mp-soft); }
+  &__names { grid-column: 1 / -1; align-self: start; font-size: 1.0625rem; font-weight: 500; }
+  &__when { display: none; }
+
+  @media (min-width: 1280px) {
+    &__row { grid-template-columns: minmax(0, 1fr) auto; }
+    &__layer { grid-column: 1; }
+    &__names { grid-column: 1; }
+    &__when { display: block; grid-area: 1 / 2 / span 2; font-size: 0.875rem; color: var(--mp-soft); }
+  }
+
+  [data-layer] { cursor: pointer; transition: opacity 0.25s; }
+
+  &.is-summer {
+    [data-layer='top'] { fill: #F9EFC2; }
+    [data-layer='heart'] { fill: #F3D98A; }
+    [data-layer='base'] { fill: #E3B45C; }
+  }
+
+  @each $key in top, heart, base {
+    &[data-active='#{$key}'] {
+      [data-layer]:not([data-layer='#{$key}']) { opacity: 0.22; }
+      [data-note]:not([data-note='#{$key}']) .mp-notes__row { opacity: 0.45; }
+    }
+  }
+
+  @media (max-width: 479px) {
+    &__grid { grid-template-columns: 128px minmax(0, 1fr); }
+    .mp-bottle { width: 128px; height: 230px; }
+    &__list { grid-template-rows: 41px 42px 43px; margin-top: 83px; }
+    &__row { padding-left: 30px; &::before { width: 30px; } }
+    &__names { font-size: 1rem; }
+  }
+}
+
+[dir='rtl'] .mp-notes__row {
+  padding-left: 0;
+  padding-right: 44px;
+  text-align: right;
+
+  &::before { left: auto; right: -8px; }
+
+  @media (max-width: 479px) { padding-right: 30px; }
+}

@@ -1,0 +1,29 @@
+{#
+  5ml discovery sample. Shown only when a sample can really be added in one click:
+  1) this product has a 5ml option, or 2) a custom field "عينة / Sample" holds the sample's product id,
+  or 3) theme setting `sample_product_id`. Logic: js/product/scent-profile.js
+#}
+<aside class="mp-sample" data-mp-sample
+       data-product-id="{{ product.id }}"
+       data-metadata="{{ product.has_metadata ? '1' : '0' }}"
+       data-sample-product="{{ theme.settings.get('sample_product_id') }}"
+       aria-labelledby="mp-sample-title" hidden>
+    <div class="mp-sample__media">
+        <img alt="" width="72" height="88" loading="lazy" hidden>
+        <svg viewBox="0 0 36 88" aria-hidden="true" focusable="false">
+            <rect x="11" y="3" width="14" height="22" rx="1.5" fill="#2B2826"/>
+            <rect x="11" y="22" width="14" height="3" fill="#C5A059"/>
+            <rect x="8" y="27" width="20" height="58" rx="3" fill="#FFFDF9" stroke="#CFC5B2"/>
+            <rect x="10.5" y="42" width="15" height="40.500" rx="1.500" fill="#E2BF74"/>
+            <path d="M18 27v48" stroke="#C5A059"/>
+        </svg>
+    </div>
+    <div class="mp-sample__text">
+        <p id="mp-sample-title" class="mp-sample__title">{{ trans('blocks.product.sample_title') }}</p>
+        <p class="mp-sample__desc">{{ trans('blocks.product.sample_desc') }}</p>
+    </div>
+    <button type="button" class="mp-sample__add" data-added="{{ trans('blocks.product.sample_added') }}">
+        <span data-label aria-live="polite">{{ trans('blocks.product.sample_add') }}</span>
+        <span class="mp-sample__price" data-price></span>
+    </button>
+</aside>

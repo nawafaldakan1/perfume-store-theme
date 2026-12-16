@@ -1,0 +1,275 @@
+// 3D bottle hero (home.hero-3d).
+// Logical properties only (RTL + LTR). Tokens live in motion.scss.
+
+.mp-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--mp-mist, #EEF0EC);
+  color: var(--mp-ink, #221D26);
+  padding-block: 48px 40px;
+
+  @media (min-width: 1024px) {
+    display: flex;
+    align-items: center;
+    min-height: min(100svh, 860px);
+    padding-block: 72px;
+  }
+
+  // ---- Column guides (decorative) ----------------------------------------
+  &__guides {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0;
+    z-index: 0;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    pointer-events: none;
+    opacity: 0.35;
+
+    span {
+      border-inline-start: 1px solid var(--mp-glass, #C9D3D6);
+      border-inline-end: 1px solid var(--mp-glass, #C9D3D6);
+    }
+
+    @media (max-width: 639.98px) {
+      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+
+      span:nth-child(n + 5) {
+        display: none;
+      }
+    }
+  }
+
+  // ---- Layout -------------------------------------------------------------
+  &__inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 32px;
+
+    @media (max-width: 639.98px) {
+      column-gap: 16px;
+    }
+  }
+
+  // Mobile order (DOM order): copy -> stage -> notes.
+  &__copy,
+  &__stage,
+  &__notes {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 1024px) {
+    &__inner {
+      grid-template-rows: auto auto;
+      row-gap: 48px;
+      align-items: end;
+    }
+
+    &__copy {
+      grid-column: 1 / 7;
+      grid-row: 1;
+    }
+
+    &__notes {
+      grid-column: 1 / 6;
+      grid-row: 2;
+      align-self: start;
+    }
+
+    &__stage {
+      grid-column: 7 / 13;
+      grid-row: 1 / 3;
+      align-self: stretch;
+    }
+  }
+
+  // ---- Copy ---------------------------------------------------------------
+  &__copy {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__title {
+    font-family: var(--mp-display);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 0;
+    max-inline-size: 14ch;
+    text-wrap: balance;
+  }
+
+  &__subtitle {
+    margin-block: 20px 0;
+    max-inline-size: 46ch;
+    font-size: 1.25rem; // 20
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--mp-ink, #221D26) 78%, transparent);
+  }
+
+  &__actions {
+    position: relative;
+    z-index: 3; // above the stage/canvas
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-block-start: 32px;
+  }
+
+  &__cta {
+    position: relative;
+    z-index: 3;
+  }
+
+  &__link {
+    position: relative;
+    z-index: 3;
+    color: var(--mp-ink, #221D26);
+    font-size: 1rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--mp-resin, #B07A2E);
+    transition: text-decoration-color 0.3s ease, color 0.3s ease;
+
+    &:hover {
+      color: var(--mp-resin, #B07A2E);
+    }
+  }
+
+  &__cta:focus-visible,
+  &__link:focus-visible {
+    outline: 2px solid var(--mp-resin, #B07A2E);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  // ---- Notes: a real top -> heart -> base sequence -------------------------
+  &__notes {
+    position: relative;
+    z-index: 2;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-block-start: 1px solid var(--mp-glass, #C9D3D6);
+  }
+
+  &__note {
+    display: grid;
+    grid-template-columns: 12px minmax(7rem, auto) 1fr;
+    align-items: baseline;
+    column-gap: 16px;
+    padding-block: 14px;
+    border-block-end: 1px solid var(--mp-glass, #C9D3D6);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  &__note-marker {
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--mp-resin, #B07A2E);
+    background-color: transparent;
+    align-self: center;
+    transition: background-color 0.6s cubic-bezier(0.215, 0.61, 0.355, 1),
+      transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  &__note-label {
+    font-family: var(--mp-display);
+    font-weight: 500;
+    color: color-mix(in srgb, var(--mp-ink, #221D26) 62%, transparent);
+    transition: color 0.6s ease;
+  }
+
+  &__note-value {
+    color: var(--mp-ink, #221D26);
+  }
+
+  &__note.is-active &__note-marker {
+    background-color: var(--mp-resin, #B07A2E);
+    transform: scale(1.15);
+  }
+
+  &__note.is-active &__note-label {
+    color: var(--mp-ink, #221D26);
+  }
+
+  // ---- Stage: fallback image + canvas ------------------------------------
+  &__stage {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 4 / 5;
+    inline-size: 100%;
+    max-inline-size: 520px;
+    margin-inline: auto;
+    pointer-events: none; // decorative only; never blocks clicks
+
+    @media (min-width: 1024px) {
+      aspect-ratio: auto;
+      max-inline-size: none;
+      min-block-size: 560px;
+    }
+  }
+
+  &__img,
+  &__canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    transition: opacity 600ms cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  &__img {
+    object-fit: contain;
+    opacity: 1;
+  }
+
+  &__canvas {
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &.is-3d-ready &__img {
+    opacity: 0;
+  }
+
+  &.is-3d-ready &__canvas {
+    opacity: 1;
+  }
+
+  // WebGL unavailable / failed: image stays, canvas never shows.
+  &.is-fallback &__img {
+    opacity: 1;
+  }
+
+  &.is-fallback &__canvas {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-hero__img,
+  .mp-hero__canvas,
+  .mp-hero__link,
+  .mp-hero__note-marker,
+  .mp-hero__note-label {
+    transition: none !important;
+  }
+
+  .mp-hero__note.is-active .mp-hero__note-marker {
+    transform: none;
+  }
+}

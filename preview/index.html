@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- Local preview only (not uploaded to Salla). Mirrors the rendered Twig of home.hero-3d + home.bundle-builder
+     with sample content. ?lang=en switches to LTR English. salla-* elements are inert placeholders here. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>redesign preview</title>
+<link rel="stylesheet" href="/public/app.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
+<style>
+  :root { --font-main: 'IBM Plex Sans Arabic'; --color-primary: #221D26; --color-primary-dark:#15111a; --color-primary-light:#3a3340; --color-primary-reverse:#fff; --s-radius:.75rem; }
+  body { font-family: var(--font-main), sans-serif; }
+  .pv-bar { position: sticky; top: 0; z-index: 50; display:flex; gap:16px; align-items:center; justify-content:space-between; padding: 14px 24px; background: rgba(238,240,236,.85); backdrop-filter: blur(8px); border-bottom:1px solid #C9D3D6; font-size:14px }
+  .pv-bar a { text-decoration: underline }
+  salla-add-product-button { display:block; }
+  salla-add-product-button button { width:100%; padding:12px 16px; border-radius:999px; background:#EEF0EC; color:#221D26; font-weight:500 }
+  .pv-filler { padding: 96px 24px; text-align:center; color:#6b6670 }
+</style>
+</head>
+<body id="app" class="theme-raed">
+<div class="pv-bar"><strong>LOGO</strong><span><a id="pv-switch" href="?lang=en">English</a></span></div>
+<main id="main-content">
+  <section id="mp-hero-0" class="mp-hero" data-mp-hero data-liquid-color="#B07A2E" aria-labelledby="mp-hero-title-0">
+    <div class="mp-hero__guides mp-container" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="mp-hero__inner mp-container">
+      <div class="mp-hero__copy" data-reveal="lines">
+        <h1 id="mp-hero-title-0" class="mp-hero__title" data-reveal-line data-t="title"></h1>
+        <p class="mp-hero__subtitle" data-reveal-line data-t="subtitle"></p>
+        <div class="mp-hero__actions" data-reveal-line>
+          <a href="#bundles" class="btn btn--primary mp-hero__cta" data-t="cta"></a>
+          <a href="#bundles" class="mp-hero__link" data-t="secondary"></a>
+        </div>
+      </div>
+      <div class="mp-hero__stage">
+        <canvas class="mp-hero__canvas" aria-hidden="true"></canvas>
+      </div>
+      <ol class="mp-hero__notes">
+        <li class="mp-hero__note" data-note="top" data-note-index="0"><span class="mp-hero__note-marker"></span><span class="mp-hero__note-label" data-t="topL"></span><span class="mp-hero__note-value" data-t="top"></span></li>
+        <li class="mp-hero__note" data-note="heart" data-note-index="1"><span class="mp-hero__note-marker"></span><span class="mp-hero__note-label" data-t="heartL"></span><span class="mp-hero__note-value" data-t="heart"></span></li>
+        <li class="mp-hero__note" data-note="base" data-note-index="2"><span class="mp-hero__note-marker"></span><span class="mp-hero__note-label" data-t="baseL"></span><span class="mp-hero__note-value" data-t="base"></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="bundles" class="mp-bundles s-block s-block--full-bg" data-mp-bundles>
+    <div class="mp-bundles__inner">
+      <header class="mp-bundles__header">
+        <h2 class="mp-bundles__title" data-reveal="fade" data-t="bTitle"></h2>
+        <p class="mp-bundles__desc" data-reveal="fade" data-t="bDesc"></p>
+      </header>
+      <div class="mp-bundles__grid mp-grid" id="pv-offers"></div>
+    </div>
+  </section>
+  <div class="pv-filler" data-t="filler"></div>
+</main>
+
+<template id="pv-offer">
+  <article class="mp-bundle" data-mp-bundle>
+    <div class="mp-bundle__body">
+      <div class="mp-bundle__head">
+        <p class="mp-bundle__count"><span class="mp-bundle__count-num"></span> <span class="mp-bundle__count-label"></span></p>
+        <span class="mp-bundle__badge"></span>
+      </div>
+      <h3 class="mp-bundle__title"><a class="mp-bundle__link" href="#"></a></h3>
+      <p class="mp-bundle__price"></p>
+      <ul class="mp-bundle__slots" aria-hidden="true"></ul>
+      <div class="mp-bundle__actions"><salla-add-product-button class="mp-bundle__add"><button type="button" onclick="alert('add to cart (preview)')"></button></salla-add-product-button></div>
+    </div>
+  </article>
+</template>
+
+<script>
+  const en = new URLSearchParams(location.search).get('lang') === 'en';
+  const T = en ? {
+    title:'A scent told in three layers', subtitle:'Blends that open note by note, from first spray to the last trace on skin.', cta:'Shop perfumes', secondary:'See the bundles',
+    topL:'Top notes', heartL:'Heart notes', baseL:'Base notes', top:'Bergamot, pink pepper', heart:'Taif rose, saffron', base:'Oud, amber, musk',
+    bTitle:'Build your bundle', bDesc:'Pick any perfumes you love and pay the bundle price.', items:'perfumes', add:'Add bundle to cart', filler:'Rest of the store sections (products, reviews, footer) stay as they are.',
+    offers:[{t:'Any 3 perfumes', n:3, p:'For 299 SAR', b:''},{t:'Any 5 perfumes', n:5, p:'For 449 SAR', b:'Best value'}], sw:'العربية', swh:'?'
+  } : {
+    title:'عطرٌ يُروى على ثلاث طبقات', subtitle:'تركيبات تتكشّف نفحةً بعد نفحة، من أول رشّة إلى آخر أثر على البشرة.', cta:'تسوّق العطور', secondary:'شاهد الباقات',
+    topL:'النفحات العليا', heartL:'نفحات القلب', baseL:'النفحات الأساسية', top:'برغموت، فلفل وردي', heart:'ورد طائفي، زعفران', base:'عود، عنبر، مسك',
+    bTitle:'اختر باقتك', bDesc:'اختر أي عطور تحبها واحصل عليها بسعر الباقة.', items:'عطور', add:'أضف الباقة للسلة', filler:'بقية أقسام المتجر (المنتجات، التقييمات، الفوتر) تبقى كما هي.',
+    offers:[{t:'أي 3 عطور', n:3, p:'بـ 299 ر.س', b:''},{t:'أي 5 عطور', n:5, p:'بـ 449 ر.س', b:'الأكثر توفيراً'}], sw:'English', swh:'?lang=en'
+  };
+  document.documentElement.lang = en ? 'en' : 'ar';
+  document.documentElement.dir = en ? 'ltr' : 'rtl';
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = T[el.dataset.t]);
+  const sw = document.getElementById('pv-switch'); sw.textContent = T.sw; sw.href = T.swh;
+  const bottle = '<svg class="mp-bundle__bottle" viewBox="0 0 24 40" aria-hidden="true"><path class="mp-bundle__liquid" d="M5.5 22h13v11.5a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3z" fill="currentColor"/><path class="mp-bundle__outline" d="M9 3.5h6v4H9zM10 7.5v4M14 7.5v4M10 11.5h4c3.6 0 6 2.4 6 6v16a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-16c0-3.6 2.4-6 6-6z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  const tpl = document.getElementById('pv-offer'), grid = document.getElementById('pv-offers');
+  T.offers.forEach(o => {
+    const n = tpl.content.cloneNode(true), a = n.querySelector('article');
+    a.dataset.count = o.n;
+    n.querySelector('.mp-bundle__count-num').textContent = o.n;
+    n.querySelector('.mp-bundle__count-label').textContent = T.items;
+    const b = n.querySelector('.mp-bundle__badge'); o.b ? b.textContent = o.b : b.remove();
+    n.querySelector('.mp-bundle__link').textContent = o.t;
+    n.querySelector('.mp-bundle__price').textContent = o.p;
+    n.querySelector('.mp-bundle__slots').innerHTML = Array.from({length:o.n}, () => '<li class="mp-bundle__slot" data-mp-slot>' + bottle + '</li>').join('');
+    n.querySelector('button').textContent = T.add;
+    grid.appendChild(n);
+  });
+  // ?force3d=1 — preview-only: ignore the OS "reduce motion" setting to test the WebGL path.
+  if (new URLSearchParams(location.search).get('force3d')) {
+    const mm = window.matchMedia.bind(window);
+    window.matchMedia = q => /reduced-motion/.test(q) ? Object.assign(mm('(max-width: 0px)'), {}) : mm(q);
+  }
+  // Minimal stand-ins for the Salla/Raed globals home.js expects.
+  window.salla = { config: { get: k => k === 'page.slug' ? 'index' : null } };
+  window.app = { status: 'ready', log(){}, all(s, cb){ document.querySelectorAll(s).forEach(cb); }, toggleClassIf(){ return this; } };
+</script>
+<script defer src="/public/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "blocks": {
+    "header": {
+      "cart": "Cart",
+      "night_mode": "Night mode",
+      "menu": "Menu",
+      "menu_close": "Close menu",
+      "menu_home": "Home",
+      "menu_prices": "Price list",
+      "menu_faq": "Questions",
+      "menu_contact": "Contact us",
+      "back": "Back"
+    },
+    "appBanner": {
+      "download_now": "download now"
+    },
+    "home": {
+      "bundle_items": "perfumes",
+      "bundle_add": "Add bundle to cart",
+      "hero_top_note": "Top notes",
+      "hero_heart_note": "Heart notes",
+      "hero_base_note": "Base notes",
+      "hero_notes": "Fragrance notes",
+      "prices_from": "From",
+      "prices_add": "Add to cart",
+      "prices_choose": "Choose options",
+      "prices_out": "Sold out",
+      "prices_empty": "No products here yet.",
+      "prices_error": "Prices could not be loaded.",
+      "prices_retry": "Try again",
+      "prices_was": "Previous price",
+      "prices_all": "View all products",
+      "contact_whatsapp": "WhatsApp",
+      "contact_whatsapp_open": "Chat with us on WhatsApp",
+      "contact_mobile": "Mobile",
+      "contact_phone": "Phone",
+      "contact_email": "Email",
+      "contact_hours": "Hours",
+      "contact_address": "Address",
+      "contact_map": "Open in Maps",
+      "pair_open": "See the perfume"
+    },
+    "product": {
+      "profile_title": "How it wears",
+      "longevity": "Longevity (Hours)",
+      "hours": ":n hours",
+      "hours_many": ":n hours",
+      "sillage": "Sillage (Projection)",
+      "sillage_levels": "Close to the skin|Moderate|Strong|Fills the room",
+      "sillage_min": "Close to the skin",
+      "sillage_max": "Fills the room",
+      "season": "Best Season",
+      "season_spring": "Spring",
+      "season_summer": "Summer",
+      "season_autumn": "Autumn",
+      "season_winter": "Winter",
+      "season_day": "Day",
+      "season_night": "Night",
+      "sample_title": "Not sure yet? Try the 5ml Discovery Sample",
+      "sample_desc": "Wear it for a few days before you choose the full bottle.",
+      "sample_add": "Add sample",
+      "sample_added": "Sample added",
+      "notes_title": "Scent notes",
+      "notes_top_when": "The first thing you smell",
+      "notes_heart_when": "Opens once the first notes settle",
+      "notes_base_when": "Stays to the end"
+    },
+    "cart_drawer": {
+      "title": "Your cart",
+      "close": "Close cart",
+      "empty": "Your cart is empty",
+      "empty_hint": "Add a perfume or a 5ml sample to get started.",
+      "continue": "Continue shopping",
+      "subtotal": "Total",
+      "note": "Shipping is calculated at checkout.",
+      "checkout": "Checkout",
+      "view_cart": "View cart",
+      "remove": "Remove",
+      "increase": "Increase quantity",
+      "decrease": "Decrease quantity",
+      "quantity": "Quantity",
+      "error": "The cart could not be updated. Try again or open the cart page.",
+      "shipping": "Progress towards free shipping"
+    }
+  },
+  "pages": {
+    "cart": {
+      "cart_options": "Cart Options"
+    },
+    "products": {
+      "barcode": "Barcode"
+    },
+    "order": {
+      "can_edit_or_delete_your_review_within": "You can edit or delete your review within",
+      "edit_period_ended": "The period to edit the review has ended",
+      "delete_period_ended": "The period to delete the review has ended",
+      "days_since_added": "days since it was added",
+      "option_name": "Option name",
+      "option_content": "Content"
+    },
+    "thank_you": {
+      "view_invoice": "View invoice",
+      "contact_us": "Got a question? We are happy to hear from you",
+      "cashback": "Cashback",
+      "loyalty_points": "Loyalty points",
+      "gifts_title": "Gifts you cannot miss 🎉",
+      "order_received": "Thank you for shopping with us. We are working on your order."
+    }
+  },
+  "common": {
+    "bank_offer_sub_title_multiple": "Pay for your purchases via one of the following bank cards and get the specified discount",
+    "bank_offer_sub_title_single": "Pay for your purchases via :bank_name bank card and get discount"
+  }
+}

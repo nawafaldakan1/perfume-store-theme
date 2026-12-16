@@ -1,0 +1,204 @@
+// Product page: wear profile, 5ml sample card, and the alabaster/charcoal/gold
+// palette for the purchase column (same identity as the scent hero).
+// One-sided logical properties need a [dir="rtl"] mirror: see docs/redesign-spec.md.
+
+.container--product-details,
+.mp-store,
+.mp-cart {
+  --mp-ink: #2B2826;
+  --mp-ink-hover: #433D39;
+  --mp-field: #FFFFFF;
+  --mp-danger: #9B2C1F;
+  --mp-glass: #E4DCCD;
+  --mp-resin: #C5A059;
+  --mp-display: 'Playfair Display', 'Amiri', Georgia, serif;
+  --mp-alabaster: #F9F6F0;
+  --mp-soft: #5F5953;
+  --mp-track: #E9E2D5;
+  --mp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mp-profile {
+  margin-bottom: 28px;
+  padding-block: 24px;
+  border-block: 1px solid var(--mp-glass);
+  color: var(--mp-ink);
+
+  // Custom fields arrive after first paint: hold the space so the buy button does not jump.
+  &.is-loading {
+    min-height: 330px;
+    > * { visibility: hidden; }
+  }
+
+  p, h2 { margin: 0; }
+
+  &__title {
+    margin-bottom: 20px !important;
+    font-family: var(--mp-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 10px 16px;
+
+    &[hidden] { display: none; }
+
+    & + & { margin-top: 24px; }
+  }
+
+  &__label {
+    font-size: 0.9375rem;
+    color: var(--mp-soft);
+  }
+
+  &__value {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  &__track,
+  &__scale,
+  &__seasons {
+    grid-column: 1 / -1;
+  }
+
+  &__track {
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--mp-track);
+    overflow: hidden;
+  }
+
+  &__fill {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background-color: var(--mp-resin);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 1.1s var(--mp-ease);
+  }
+
+  &.is-in &__fill { transform: scaleX(var(--fill, 0)); }
+  &.is-in [data-kind='sillage'] &__fill { transition-delay: 0.12s; }
+
+  &__scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: -2px !important;
+    font-size: 0.8125rem;
+    color: var(--mp-soft);
+  }
+
+  // Six equal segments: four seasons, then day and night set slightly apart.
+  &__seasons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 8px repeat(2, minmax(0, 1fr));
+    gap: 4px;
+
+    [data-season='day'] { grid-column: 6; }
+
+    span {
+      padding-top: 8px;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      text-align: center;
+      color: var(--mp-soft);
+      background: linear-gradient(var(--mp-track), var(--mp-track)) top / 100% 4px no-repeat;
+    }
+
+    span.is-on {
+      color: var(--mp-ink);
+      font-weight: 500;
+      background-image: linear-gradient(var(--mp-resin), var(--mp-resin));
+    }
+  }
+}
+
+[dir='rtl'] .mp-profile__fill { transform-origin: 100% 50%; }
+
+.mp-sample {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 20px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--mp-resin);
+  border-radius: 4px;
+  background-color: var(--mp-alabaster);
+  color: var(--mp-ink);
+
+  &[hidden] { display: none; }
+
+  p { margin: 0; }
+
+  &__media {
+    img { width: 72px; height: 88px; object-fit: cover; border-radius: 2px; }
+    img[hidden] { display: none; }
+    svg { display: block; width: 36px; height: 88px; }
+  }
+
+  &__title {
+    font-family: var(--mp-display);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  &__desc {
+    margin-top: 4px !important;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--mp-soft);
+  }
+
+  &__add {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 128px;
+    min-height: 52px;
+    padding: 8px 20px;
+    border-radius: 2px;
+    background-color: var(--mp-ink);
+    color: var(--mp-alabaster);
+    font-weight: 500;
+    line-height: 1.35;
+    transition: background-color 0.25s, opacity 0.25s;
+
+    &:hover { background-color: var(--mp-ink-hover); }
+    &:focus-visible { outline: 2px solid var(--mp-ink); outline-offset: 3px; }
+    &.is-busy { opacity: 0.6; cursor: progress; }
+  }
+
+  &__price {
+    font-size: 0.875rem;
+    font-weight: 400;
+
+    &:empty { display: none; }
+  }
+
+  @media (max-width: 639px) {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 16px;
+
+    &__add {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      gap: 10px;
+      margin-top: 8px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-profile__fill { transition: none; }
+}

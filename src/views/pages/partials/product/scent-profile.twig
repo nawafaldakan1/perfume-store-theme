@@ -1,0 +1,37 @@
+{#
+  Wear profile. Values come from the product's custom fields (or tags such as "الثبات: 8-10"):
+  الثبات / Longevity, الفوحان / Sillage, الموسم / Season. Rows without a value stay hidden,
+  and the whole block stays hidden when the merchant filled none. Logic: js/product/scent-profile.js
+#}
+{% set seasons = ['spring', 'summer', 'autumn', 'winter', 'day', 'night'] %}
+<section class="mp-profile{{ product.has_metadata ? ' is-loading' : '' }}" data-mp-profile
+         data-product-id="{{ product.id }}"
+         data-metadata="{{ product.has_metadata ? '1' : '0' }}"
+         data-tags="{% for tag in product.tags %}{{ tag.name }}|{% endfor %}"
+         aria-labelledby="mp-profile-title" {{ product.has_metadata ? '' : 'hidden' }}>
+    <h2 id="mp-profile-title" class="mp-profile__title">{{ trans('blocks.product.profile_title') }}</h2>
+
+    <div class="mp-profile__row" data-kind="longevity" data-unit="{{ trans('blocks.product.hours') }}" data-unit-many="{{ trans('blocks.product.hours_many') }}" hidden>
+        <p class="mp-profile__label">{{ trans('blocks.product.longevity') }}</p>
+        <p class="mp-profile__value" data-value></p>
+        <div class="mp-profile__track" aria-hidden="true"><span class="mp-profile__fill"></span></div>
+        <p class="mp-profile__scale" aria-hidden="true"><span>0</span><span>4</span><span>8</span><span>12+</span></p>
+    </div>
+
+    <div class="mp-profile__row" data-kind="sillage" data-levels="{{ trans('blocks.product.sillage_levels') }}" hidden>
+        <p class="mp-profile__label">{{ trans('blocks.product.sillage') }}</p>
+        <p class="mp-profile__value" data-value></p>
+        <div class="mp-profile__track" aria-hidden="true"><span class="mp-profile__fill"></span></div>
+        <p class="mp-profile__scale" aria-hidden="true">
+            <span>{{ trans('blocks.product.sillage_min') }}</span><span>{{ trans('blocks.product.sillage_max') }}</span>
+        </p>
+    </div>
+
+    <div class="mp-profile__row" data-kind="season" hidden>
+        <p class="mp-profile__label">{{ trans('blocks.product.season') }}</p>
+        <p class="mp-profile__value" data-value></p>
+        <div class="mp-profile__seasons" aria-hidden="true">
+            {% for key in seasons %}<span data-season="{{ key }}">{{ trans('blocks.product.season_' ~ key) }}</span>{% endfor %}
+        </div>
+    </div>
+</section>

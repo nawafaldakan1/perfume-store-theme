@@ -1,0 +1,57 @@
+{#
+  Slide-out cart. Opens after any successful add and from the header cart icon.
+  Amounts, free-shipping progress and checkout all come from Salla's cart API.
+  Without JavaScript the header icon keeps linking to the cart page. Logic: js/cart/cart-drawer.js
+#}
+<div class="mp-cart" data-mp-cart data-testid="store-cart-drawer" hidden>
+    <div class="mp-cart__scrim" data-close></div>
+    <aside class="mp-cart__panel" role="dialog" aria-modal="true" aria-labelledby="mp-cart-title" tabindex="-1" data-lenis-prevent>
+        <header class="mp-cart__head">
+            <h2 id="mp-cart-title" class="mp-cart__title">{{ trans('blocks.cart_drawer.title') }} <span data-count></span></h2>
+            <button type="button" class="mp-cart__icon" data-close aria-label="{{ trans('blocks.cart_drawer.close') }}">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+            </button>
+        </header>
+
+        <div class="mp-cart__shipping" data-shipping hidden>
+            <p data-shipping-text aria-live="polite"></p>
+            <div class="mp-cart__track" role="progressbar" aria-label="{{ trans('blocks.cart_drawer.shipping') }}" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+        </div>
+
+        <p class="mp-cart__error" data-error role="alert" hidden>{{ trans('blocks.cart_drawer.error') }}</p>
+
+        <ul class="mp-cart__items" data-items></ul>
+
+        <div class="mp-cart__empty" data-empty hidden>
+            <p class="mp-cart__empty-title">{{ trans('blocks.cart_drawer.empty') }}</p>
+            <p>{{ trans('blocks.cart_drawer.empty_hint') }}</p>
+            <button type="button" class="mp-cart__link" data-close>{{ trans('blocks.cart_drawer.continue') }}</button>
+        </div>
+
+        <footer class="mp-cart__foot" data-foot hidden>
+            <p class="mp-cart__total"><span>{{ trans('blocks.cart_drawer.subtotal') }}</span><strong data-total></strong></p>
+            <p class="mp-cart__note">{{ trans('blocks.cart_drawer.note') }}</p>
+            <button type="button" class="mp-cart__checkout" data-checkout>{{ trans('blocks.cart_drawer.checkout') }}</button>
+            <a class="mp-cart__link" data-cart-link href="{{ link('cart') }}">{{ trans('blocks.cart_drawer.view_cart') }}</a>
+        </footer>
+    </aside>
+
+    <template data-row>
+        <li class="mp-cart__item">
+            <a class="mp-cart__thumb" data-url tabindex="-1" aria-hidden="true"><img alt="" width="76" height="92" loading="lazy"></a>
+            <div class="mp-cart__info">
+                <a class="mp-cart__name" data-url data-name></a>
+                <p class="mp-cart__options" data-options hidden></p>
+                <div class="mp-cart__controls">
+                    <div class="mp-cart__qty" role="group" aria-label="{{ trans('blocks.cart_drawer.quantity') }}" data-qty>
+                        <button type="button" data-step="-1" aria-label="{{ trans('blocks.cart_drawer.decrease') }}">−</button>
+                        <span data-quantity></span>
+                        <button type="button" data-step="1" aria-label="{{ trans('blocks.cart_drawer.increase') }}">+</button>
+                    </div>
+                    <button type="button" class="mp-cart__link" data-remove>{{ trans('blocks.cart_drawer.remove') }}</button>
+                </div>
+            </div>
+            <p class="mp-cart__price" data-price></p>
+        </li>
+    </template>
+</div>

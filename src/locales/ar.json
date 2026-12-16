@@ -1,0 +1,114 @@
+{
+  "blocks": {
+    "header": {
+      "cart": "السلة",
+      "night_mode": "الوضع الليلي",
+      "menu": "القائمة",
+      "menu_close": "إغلاق القائمة",
+      "menu_home": "الرئيسية",
+      "menu_prices": "قائمة الأسعار",
+      "menu_faq": "الأسئلة الشائعة",
+      "menu_contact": "تواصل معنا",
+      "back": "رجوع"
+    },
+    "appBanner": {
+      "download_now": "حمله الان"
+    },
+    "home": {
+      "bundle_items": "عطور",
+      "bundle_add": "أضف الباقة للسلة",
+      "hero_top_note": "النفحات العليا",
+      "hero_heart_note": "نفحات القلب",
+      "hero_base_note": "النفحات الأساسية",
+      "hero_notes": "طبقات العطر",
+      "prices_from": "يبدأ من",
+      "prices_add": "أضف للسلة",
+      "prices_choose": "اختر الخيارات",
+      "prices_out": "نفد حاليًا",
+      "prices_empty": "لا توجد منتجات هنا حاليًا.",
+      "prices_error": "تعذّر تحميل الأسعار.",
+      "prices_retry": "حاول مرة أخرى",
+      "prices_was": "السعر السابق",
+      "prices_all": "عرض كل المنتجات",
+      "contact_whatsapp": "واتساب",
+      "contact_whatsapp_open": "تواصل معنا عبر واتساب",
+      "contact_mobile": "الجوال",
+      "contact_phone": "الهاتف",
+      "contact_email": "البريد",
+      "contact_hours": "أوقات العمل",
+      "contact_address": "العنوان",
+      "contact_map": "افتح الخريطة",
+      "pair_open": "شاهد العطر"
+    },
+    "product": {
+      "profile_title": "كيف يعيش على بشرتك",
+      "longevity": "الثبات (بالساعات)",
+      "hours": ":n ساعات",
+      "hours_many": ":n ساعة",
+      "sillage": "الفوحان (الانتشار)",
+      "sillage_levels": "قريب من البشرة|متوسط|قوي|يملأ المكان",
+      "sillage_min": "قريب من البشرة",
+      "sillage_max": "يملأ المكان",
+      "season": "أفضل موسم",
+      "season_spring": "الربيع",
+      "season_summer": "الصيف",
+      "season_autumn": "الخريف",
+      "season_winter": "الشتاء",
+      "season_day": "النهار",
+      "season_night": "الليل",
+      "sample_title": "لم تقرر بعد؟ جرّب عيّنة الاكتشاف 5 مل",
+      "sample_desc": "جرّبها على بشرتك أيامًا قبل أن تختار الزجاجة الكاملة.",
+      "sample_add": "أضف العيّنة",
+      "sample_added": "أُضيفت العيّنة",
+      "notes_title": "إيحاءات العطر",
+      "notes_top_when": "أول ما تشمّه",
+      "notes_heart_when": "تظهر بعد أن تهدأ البداية",
+      "notes_base_when": "تبقى حتى النهاية"
+    },
+    "cart_drawer": {
+      "title": "سلتك",
+      "close": "إغلاق السلة",
+      "empty": "سلتك فارغة",
+      "empty_hint": "أضف عطرًا أو عيّنة 5 مل لتبدأ.",
+      "continue": "متابعة التسوق",
+      "subtotal": "المجموع",
+      "note": "يُحسب الشحن عند إتمام الطلب.",
+      "checkout": "إتمام الطلب",
+      "view_cart": "عرض السلة",
+      "remove": "حذف",
+      "increase": "زيادة الكمية",
+      "decrease": "تقليل الكمية",
+      "quantity": "الكمية",
+      "error": "تعذّر تحديث السلة. حاول مرة أخرى أو افتح صفحة السلة.",
+      "shipping": "التقدّم نحو الشحن المجاني"
+    }
+  },
+  "pages": {
+    "cart": {
+      "cart_options": "خيارات السلة"
+    },
+    "products": {
+      "barcode": "الباركود"
+    },
+    "order": {
+      "can_edit_or_delete_your_review_within": "يمكنك تعديل أو حذف تقييمك خلال",
+      "edit_period_ended": "تم انتهاء المدة المحددة لتعديل التقييم",
+      "delete_period_ended": "تم انتهاء المدة المحددة لحذف التقييم",
+      "days_since_added": "أيام من إضافته",
+      "option_name": "الخيار",
+      "option_content": "المحتوى"
+    },
+    "thank_you": {
+      "view_invoice": "عرض الفاتورة",
+      "contact_us": "في بالك سؤال أو استفسار؟ نسعد بتواصلك معنا",
+      "cashback": "الاسترداد النقدي",
+      "loyalty_points": "نقاط الولاء",
+      "gifts_title": "هدايا لا تفوت 🎉",
+      "order_received": "شكرا لتسوقكم عبر متجرنا وجاري العمل على طلبكم"
+    }
+  },
+  "common": {
+    "bank_offer_sub_title_multiple": "ادفع قيمة مشترياتك عبر أحد البطاقات البنكة التالية واحصل على الخصم المحدد",
+    "bank_offer_sub_title_single": "ادفع قيمة مشترياتك عبر أحد بطاقات بنك :bank_name واحصل على خصم بنسبة "
+  }
+}

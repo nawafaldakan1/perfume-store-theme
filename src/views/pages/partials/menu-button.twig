@@ -1,0 +1,10 @@
+{# Three-line menu button, and the back button on inner pages. Logic: js/layout/side-menu.js #}
+<button type="button" class="mp-burger" data-mp-menu-open data-testid="store-header-menu-toggle" aria-haspopup="dialog" aria-controls="mp-menu" aria-label="{{ trans('blocks.header.menu') }}">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6.500h18M3 12h18M3 17.500h18"/></svg>
+</button>
+{% if not is_page('index') %}
+    <a class="mp-back" href="{{ link('/') }}" data-mp-back data-testid="store-header-back">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+        <span>{{ trans('blocks.header.back') }}</span>
+    </a>
+{% endif %}

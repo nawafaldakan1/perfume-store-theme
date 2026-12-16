@@ -1,0 +1,98 @@
+// Night mode, hand-tuned part: design tokens, logo, images and the toggle.
+// Everything else (Raed and Salla component colours) is generated into public/night.css
+// at build time by webpack/night-css.js.
+
+html.mp-night {
+  color-scheme: dark;
+
+  --mp-ink: #F3EDE3;
+  --mp-mist: #1B1816;
+  --mp-glass: #3A342F;
+  --mp-resin: #C5A059;
+
+  // The merchant's primary is usually dark: unreadable as text on a dark page.
+  --color-primary: #DCC28D;
+  --color-primary-dark: #C5A059;
+  --color-primary-d: #C5A059;
+  --color-primary-light: #E9D6AE;
+  --color-primary-l: #E9D6AE;
+  --color-primary-reverse: #1F1B18;
+
+  --main-text-color: #F3EDE3;
+  --main-text-color-dark: #F3EDE3;
+  --color-text: #ABA398;
+  --color-grey: #2F2A26;
+  --color-light-grey: #3A342F;
+  --infinte-color: #5A524A;
+
+  .container--product-details,
+  .mp-store,
+  .mp-cart {
+    --mp-ink: #F3EDE3;
+    --mp-ink-hover: #FFFFFF;
+    --mp-glass: #3F3832;
+    --mp-alabaster: #25211E;
+    --mp-soft: #B8AFA3;
+    --mp-track: #3F3832;
+    --mp-field: #1B1816;
+    --mp-danger: #F0988C;
+  }
+
+  .mp-scent {
+    --alabaster: #171412;
+    --charcoal: #F3EDE3;
+    --charcoal-hover: #FFFFFF;
+    --charcoal-soft: #B8AFA3;
+  }
+
+  // Already dark by design: keep their day tokens.
+  .mp-bundles,
+  .footer-is-dark .store-footer,
+  &.footer-is-dark .store-footer {
+    --mp-ink: #221D26;
+    --mp-mist: #EEF0EC;
+    --mp-glass: #C9D3D6;
+  }
+
+  // Logos are drawn for a white header, so they keep a light plate at night.
+  .navbar-brand img {
+    padding: 6px 10px;
+    border-radius: 4px;
+    background-color: #F9F6F0;
+  }
+
+  // Drawn bottles: charcoal caps would vanish on a dark page.
+  .mp-scent__poster rect[fill='#2B2826'],
+  .mp-bottle .mp-bottle__cap,
+  .mp-sample svg [fill='#2B2826'] {
+    fill: #5A514A;
+  }
+
+  .mp-cart__scrim { background-color: rgba(0, 0, 0, 0.62); }
+}
+
+.mp-night-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+
+  svg { grid-area: 1 / 1; }
+
+  .mp-night-toggle__sun { display: none; }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+    border-radius: 4px;
+  }
+}
+
+html.mp-night .mp-night-toggle {
+  color: #F3EDE3;
+
+  .mp-night-toggle__moon { display: none; }
+  .mp-night-toggle__sun { display: block; }
+}

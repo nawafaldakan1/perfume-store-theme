@@ -1,0 +1,90 @@
+{#
+| Variable                 | Type    | Description                                                        |
+|--------------------------|---------|--------------------------------------------------------------------|
+| component                | object  | Merchant settings for fields from twilight.json `home.hero-3d`     |
+| component.title          | string  | Headline (multilanguage)                                           |
+| component.subtitle       | ?string | Supporting paragraph (multilanguage)                               |
+| component.cta_text       | ?string | Primary button label (multilanguage)                               |
+| component.cta_url        | ?string | Primary button link                                                |
+| component.secondary_text | ?string | Secondary link label (multilanguage)                               |
+| component.secondary_url  | ?string | Secondary link                                                     |
+| component.fallback_image | string  | Bottle image: shown before WebGL is ready and as the fallback      |
+| component.liquid_color   | ?string | Liquid colour of the 3D bottle (default #B07A2E)                   |
+| component.top_note       | ?string | Top note (multilanguage)                                           |
+| component.heart_note     | ?string | Heart note (multilanguage)                                         |
+| component.base_note      | ?string | Base note (multilanguage)                                          |
+| position                 | int     | Sorting number start from zero                                     |
+#}
+{% set heading_tag = position == 0 ? 'h1' : 'h2' %}
+{% set liquid_color = component.liquid_color ?: '#B07A2E' %}
+{% set notes = [
+    { key: 'top',   label: trans('blocks.home.hero_top_note'),   value: component.top_note },
+    { key: 'heart', label: trans('blocks.home.hero_heart_note'), value: component.heart_note },
+    { key: 'base',  label: trans('blocks.home.hero_base_note'),  value: component.base_note }
+] %}
+{% set has_notes = component.top_note or component.heart_note or component.base_note %}
+
+<section
+    component-id="{{ componentId }}"
+    id="mp-hero-{{ position }}"
+    class="mp-hero"
+    data-testid="store-home-hero-3d"
+    data-mp-hero
+    data-liquid-color="{{ liquid_color }}"
+    {% if component.title %}aria-labelledby="mp-hero-title-{{ position }}"{% endif %}>
+
+    <div class="mp-hero__guides mp-container" aria-hidden="true">
+        {% for i in 1..12 %}<span></span>{% endfor %}
+    </div>
+
+    <div class="mp-hero__inner mp-container">
+        <div class="mp-hero__copy" data-reveal="lines">
+            {% if component.title %}
+                <{{ heading_tag }} id="mp-hero-title-{{ position }}" class="mp-hero__title" data-reveal-line>{{ component.title }}</{{ heading_tag }}>
+            {% endif %}
+
+            {% if component.subtitle %}
+                <p class="mp-hero__subtitle" data-reveal-line>{{ component.subtitle }}</p>
+            {% endif %}
+
+            {% if (component.cta_text and component.cta_url) or (component.secondary_text and component.secondary_url) %}
+                <div class="mp-hero__actions" data-reveal-line>
+                    {% if component.cta_text and component.cta_url %}
+                        <a href="{{ component.cta_url }}" class="btn btn--primary mp-hero__cta">{{ component.cta_text }}</a>
+                    {% endif %}
+                    {% if component.secondary_text and component.secondary_url %}
+                        <a href="{{ component.secondary_url }}" class="mp-hero__link">{{ component.secondary_text }}</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="mp-hero__stage">
+            {% if component.fallback_image %}
+                <img class="mp-hero__img"
+                     src="{{ component.fallback_image }}"
+                     alt="{{ component.title }}"
+                     loading="eager"
+                     fetchpriority="high"
+                     decoding="async">
+            {% endif %}
+            <canvas class="mp-hero__canvas" aria-hidden="true"></canvas>
+        </div>
+
+        {% if has_notes %}
+            <ol class="mp-hero__notes" aria-label="{{ trans('blocks.home.hero_notes') }}">
+                {% set note_index = 0 %}
+                {% for note in notes %}
+                    {% if note.value %}
+                        <li class="mp-hero__note" data-note="{{ note.key }}" data-note-index="{{ note_index }}">
+                            <span class="mp-hero__note-marker" aria-hidden="true"></span>
+                            <span class="mp-hero__note-label">{{ note.label }}</span>
+                            <span class="mp-hero__note-value">{{ note.value }}</span>
+                        </li>
+                        {% set note_index = note_index + 1 %}
+                    {% endif %}
+                {% endfor %}
+            </ol>
+        {% endif %}
+    </div>
+</section>

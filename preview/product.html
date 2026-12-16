@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- Local preview only. Minimal stand-in markup with the same selectors Raed's product/single.twig and
+     product/index.twig render, to exercise phase-2 motion. ?page=listing for the listing page, ?lang=en for LTR,
+     ?force3d=1 to ignore OS reduced-motion. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>product preview</title>
+<link rel="stylesheet" href="/public/app.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
+<style>:root{--font-main:'IBM Plex Sans Arabic';--color-primary:#221D26;--color-primary-reverse:#fff}
+ body{font-family:var(--font-main),sans-serif;background:#f5f6f4}
+ .pv-img{aspect-ratio:1;background:linear-gradient(160deg,#e9e4da,#c9b48a);display:grid;place-items:center;font-size:96px}
+ custom-salla-product-card{display:block;background:#fff;border-radius:12px;padding:16px;min-height:220px}
+ salla-products-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}</style>
+</head>
+<body id="app" class="theme-raed">
+<main id="main-content">
+<div id="pv-single" class="container container--product-details" style="padding-block:40px">
+  <div class="flex flex-col items-start md:flex-row" id="product-1">
+    <div class="sidebar md:sticky top-24 w-full md:!w-2/4 rtl:ml-8 ltr:mr-8 mb-5 md:mb-0 overflow-hidden shrink-0">
+      <salla-slider class="details-slider rounded-md image-slider"><div class="swiper"><div class="swiper-wrapper">
+        <a class="swiper-slide magnify-wrapper swiper-slide-active" href="#"><img class="pv-img" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e9e4da'/%3E%3Crect x='140' y='120' width='120' height='170' rx='22' fill='%23c9a96a'/%3E%3Crect x='175' y='80' width='50' height='45' fill='%23998f80'/%3E%3C/svg%3E" style="width:100%;object-fit:cover"></a>
+      </div></div></salla-slider>
+    </div>
+    <div class="main-content md:sticky md:overflow-hidden top-24 w-full md:w-2/4">
+      <h1 class="text-xl md:text-2xl leading-10 font-bold mb-6 text-gray-800" data-t="name"></h1>
+      <div class="flex whitespace-nowrap gap-4 items-center"><p class="font-bold text-xl inline-block">299 ر.س</p></div>
+      <form class="form product-form" onsubmit="return false">
+        <section class="bg-white p-5 rounded-md mb-4"><label data-t="size"></label>
+          <select id="pv-size" class="form-input"><option value="299">50ml</option><option value="449">100ml</option></select></section>
+        <section class="flex bg-white p-5 rounded-md rounded-b-none"><div class="center-between w-full"><b data-t="total"></b>
+          <div class="price-wrapper"><h2 class="total-price font-bold text-xl inline-block">299 ر.س</h2></div></div></section>
+        <salla-add-product-button><button type="button" id="pv-add" class="btn btn--primary w-full" style="padding:14px" data-t="add"></button></salla-add-product-button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="pv-listing" class="container container--products-list flex items-start flex-col md:flex-row" style="padding-block:40px">
+  <salla-filters id="filters-menu" class="md:w-72 lg:sticky lg:top-20 flex-none" style="display:block;min-height:300px"><p data-t="filters"></p></salla-filters>
+  <div class="main-content flex-1 w-full">
+    <h1 class="font-bold text-xl" id="page-main-title" data-t="cat"></h1>
+    <button id="pv-filter" class="btn" style="margin-block:12px;padding:8px 16px;border:1px solid #ccc;border-radius:8px" data-t="apply"></button>
+    <salla-products-list class="flex-1 min-w-0"></salla-products-list>
+  </div>
+</div>
+</main>
+<script>
+  const q = new URLSearchParams(location.search), en = q.get('lang') === 'en', listing = q.get('page') === 'listing';
+  const T = en ? {name:'Amber Oud — Eau de Parfum',size:'Size',total:'Total',add:'Add to cart',filters:'Filters (Salla component)',cat:'Oriental perfumes',apply:'Apply a filter (simulated)'}
+               : {name:'عنبر وعود — أو دو بارفان',size:'الحجم',total:'الإجمالي',add:'أضف للسلة',filters:'الفلاتر (مكوّن سلة)',cat:'عطور شرقية',apply:'طبّق فلتر (محاكاة)'};
+  document.documentElement.lang = en ? 'en' : 'ar'; document.documentElement.dir = en ? 'ltr' : 'rtl';
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = T[el.dataset.t]);
+  document.getElementById(listing ? 'pv-single' : 'pv-listing').remove();
+  if (q.get('force3d')) { const mm = matchMedia.bind(window); window.matchMedia = s => /reduced-motion/.test(s) ? mm('(max-width:0px)') : mm(s); }
+  const handlers = {};
+  window.imageZoom = '';
+  window.salla = { config: { get: k => k === 'page.slug' ? (listing ? 'product.index' : 'product.single') : (k === 'theme.is_rtl' ? !en : null) },
+    event: { on: (n, cb) => (handlers[n] = handlers[n] || []).push(cb), emit: (n, d) => (handlers[n] || []).forEach(cb => cb(d)) },
+    product: { getPrice(){}, event: { onPriceUpdated(){}, onPriceUpdateFailed(){}, onOptionChanged(){} } }, helpers: { addParamToUrl: () => location.href } };
+  window.app = { status: 'ready', log(){}, all(s, cb){ document.querySelectorAll(s).forEach(cb); }, element: s => document.querySelector(s),
+    on(ev, s, cb){ document.addEventListener(ev, e => e.target.closest?.(s) && cb(Object.assign(e, {currentTarget: e.target.closest(s)}))); },
+    watchElements(){}, toggleClassIf(){ return this; } };
+  // Simulated price update (Salla does this after an option change).
+  document.getElementById('pv-size')?.addEventListener('change', e => { document.querySelector('.total-price').textContent = e.target.value + (en ? ' SAR' : ' ر.س'); });
+  document.getElementById('pv-add')?.addEventListener('click', () => window.__added = (window.__added || 0) + 1);
+  // Simulated product fetch: append cards like salla-products-list does.
+  const list = document.querySelector('salla-products-list');
+  const addCards = n => { for (let i = 0; i < n; i++) { const c = document.createElement('custom-salla-product-card'); c.textContent = (en ? 'Perfume ' : 'عطر ') + (list.children.length + 1); list.appendChild(c); } salla.event.emit('salla-products-list::products.fetched', {}); };
+  if (list) { setTimeout(() => addCards(8), 300); document.getElementById('pv-filter').onclick = () => { list.innerHTML = ''; salla.event.emit('salla-filters::changed', {a:1}); setTimeout(() => addCards(6), 200); }; }
+</script>
+<script defer src="/public/product.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+// Product listing pages (category / brand / search / offers / tag).
+// Presentational only and scoped to the listing container. Salla component
+// internals (salla-filters, salla-products-list, cards) are not styled here;
+// only the salla-filters host box gets a hairline on desktop.
+
+.container--products-list {
+  #page-main-title {
+    font-family: var(--mp-display, var(--font-main));
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+
+  // Desktop only: below 1025px mmenu-light turns the sidebar into a drawer.
+  @media (min-width: 1025px) {
+    > #filters-menu {
+      border-inline-end: 1px solid var(--mp-glass, #c9d3d6);
+      padding-inline-end: 1.5rem;
+    }
+  }
+}
+
+// postcss-preset-env compiles logical properties to fixed LTR sides, so RTL needs
+// an explicit mirror.
+[dir="rtl"] .container--products-list > #filters-menu {
+  @media (min-width: 1025px) {
+    border-right: 0;
+    padding-right: 0;
+    border-left: 1px solid var(--mp-glass, #c9d3d6);
+    padding-left: 1.5rem;
+  }
+}
