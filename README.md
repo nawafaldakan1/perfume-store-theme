@@ -4,7 +4,7 @@
 
 ثيم عربي وإنجليزي لمتجر عطور، بواجهة ثلاثية الأبعاد وتجربة شراء بسيطة. مبني على ثيم [Raed](https://github.com/SallaApp/theme-raed) من سلة (Twig، الإصدار 1.358.0).
 
-**[افتح المعاينة الحية](https://nawafaldakan1.github.io/perfume-preview/)** (المنتجات والأسعار فيها تجريبية، والشراء لا يعمل)
+**[افتح المعاينة الحية](https://nawafaldakan1.github.io/perfume-store-theme/)** (المنتجات والأسعار فيها تجريبية، والشراء لا يعمل)
 
 ![الصفحة الرئيسية](docs/images/home.jpg)
 
@@ -42,7 +42,7 @@ node preview/serve.js           # local preview
 
 بعد تشغيل المعاينة افتح `http://localhost:5179/preview/home.html`. أضف `?force3d=1` إذا كان جهازك يقلل الحركة. المنتجات والأسعار وأرقام التواصل في المعاينة تجريبية.
 
-لتحديث المعاينة الحية: شغّل `node preview/build-public.js <folder>` وارفع الناتج إلى مستودع `perfume-preview`.
+لتحديث المعاينة الحية: شغّل `node preview/build-public.js <folder>` وارفع الناتج إلى فرع `gh-pages`.
 
 ## الإعداد في لوحة سلة
 

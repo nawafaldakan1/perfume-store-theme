@@ -26,5 +26,6 @@ for (const name of ['home', 'summer', 'winter']) {
   }
 }
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
-fs.writeFileSync(path.join(out, 'README.md'), '# Perfume store preview\n\nDemo pages only: products, prices and contact details are samples, and orders do not work.\n\nBased on Salla\'s [Raed](https://github.com/SallaApp/theme-raed) theme (MIT).\n');
+fs.copyFileSync(path.join(root, 'licenses', 'raed-MIT.txt'), path.join(out, 'raed-MIT.txt'));
+fs.writeFileSync(path.join(out, 'README.md'), '# Perfume store preview\n\nDemo pages only: products, prices and contact details are samples, and orders do not work.\n\nBased on Salla\'s [Raed](https://github.com/SallaApp/theme-raed) theme ([MIT](raed-MIT.txt)).\n');
 console.log(out);
